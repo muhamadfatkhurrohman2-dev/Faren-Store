@@ -1302,6 +1302,10 @@ body.dark .soc-chip.ig{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 @keyframes discShine{0%,55%{left:-70%}100%{left:130%}}
 @media(max-width:640px){.disc-sticker{min-width:48px;padding:5px 9px 5px 7px;bottom:10px;border-radius:0 12px 12px 0}.disc-sticker b{font-size:16px}.disc-sticker small{font-size:7.5px}}
 @media(prefers-reduced-motion:reduce){.disc-sticker,.disc-sticker::after{animation:none}}
+/* kartu produk di chat AI */
+.ai-card.has-disc{border-color:rgba(255,46,77,.45);background:linear-gradient(135deg,rgba(255,46,77,.07),rgba(255,106,43,.05))}
+.ai-card-price{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.ai-disc{display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ff2e4d,#ff6a2b);color:#fff;font-size:10px;font-weight:900;letter-spacing:.3px;line-height:1.3;box-shadow:0 2px 8px rgba(255,46,77,.4)}
 </style>
 </head>
 <body>
@@ -5939,9 +5943,10 @@ function aiScore(p, toks, S){
 }
 function aiCard(p){
   const img = p.image ? '<img src="'+esc(p.image)+'" alt="">' : esc(p.emoji||'📦');
-  return '<div class="ai-card"><div class="ai-card-img">'+img+'</div><div class="ai-card-info">'+
+  const dpc = discPercent(p);
+  return '<div class="ai-card'+(dpc>0?' has-disc':'')+'"><div class="ai-card-img">'+img+'</div><div class="ai-card-info">'+
     '<div class="ai-card-name">'+esc(p.name)+'</div>'+
-    '<div class="ai-card-price">'+rp(p.price)+(Number(p.oldPrice)>Number(p.price)?' <s>'+rp(p.oldPrice)+'</s>':'')+'</div>'+
+    '<div class="ai-card-price">'+rp(p.price)+(Number(p.oldPrice)>Number(p.price)?' <s>'+rp(p.oldPrice)+'</s>':'')+(dpc>0?'<span class="ai-disc">🔥 DISKON '+dpc+'%</span>':'')+'</div>'+
     '<div class="ai-card-meta">'+(Number(p.stock)>0?'Stok '+Number(p.stock):'<span style="color:var(--danger)">Stok habis</span>')+' · ⭐ '+esc(p.rating)+'</div></div>'+
     '<div class="ai-card-act"><button onclick="aiOpen(\''+esc(p.id)+'\')">Detail</button>'+(Number(p.stock)>0?'<button class="pri" onclick="aiAdd(\''+esc(p.id)+'\')">+ 🛒</button>':'')+'</div></div>';
 }
@@ -5951,7 +5956,7 @@ function aiProductDetail(p, S, any){
   AI.ctx.product = p;
   const L = [];
   const ask = any('stok','ready','habis','sisa') ? 'stok' : any('warna') ? 'warna' : any('ukuran','size') ? 'ukuran' : any('spesifikasi','spek','fitur') ? 'spek' : any('rating','bintang','review') ? 'rating' : any('harga','berapa','rp') ? 'harga' : '';
-  const disc = Number(p.oldPrice)>Number(p.price) ? ' (normal <s>'+rp(p.oldPrice)+'</s>'+(Number(p.discount)>0?', hemat '+Number(p.discount)+'%':'')+')' : '';
+  const disc = Number(p.oldPrice)>Number(p.price) ? ' (normal <s>'+rp(p.oldPrice)+'</s>'+(discPercent(p)>0?', hemat '+discPercent(p)+'%':'')+')' : '';
   const stok = Number(p.stock)>0 ? 'tersedia, stok '+Number(p.stock)+(Number(p.stock)<=5?' (hampir habis!)':'') : 'saat ini <strong>habis</strong>';
   if(ask==='harga') L.push('💰 Harga '+aiB(p.name)+' adalah '+aiB(rp(p.price))+disc+'.');
   else if(ask==='stok') L.push('📦 '+aiB(p.name)+' '+stok+'.');
@@ -5979,6 +5984,7 @@ function aiProducts(raw, S, T, any, forceAll){
   const wantNew = any('terbaru','produk baru','barang baru','baru masuk','new arrival','baru ditambahkan');
   const wantStock = any('stok','habis','ready');
   let toks = S.split(' ').filter(w=>w && !AI_STOP.has(w) && !/^\d+$/.test(w));
+  if(wantDisc) toks = toks.filter(t=>!/^(sale|obral|coret|potongan|sekarang|saat|list|daftar|semua)$/.test(t));
   const exp = []; toks.forEach(t=>{ if(AI_SYN[t]) exp.push.apply(exp, AI_SYN[t]); });
   toks = toks.concat(exp);
   let list = kb.products.slice(), matched = false;
@@ -5987,26 +5993,28 @@ function aiProducts(raw, S, T, any, forceAll){
     if(sc.length){ matched = true; list = sc.map(x=>x.p); AI.lastScores = sc; }
     else if(!forceAll){
       const cats = aiCatList(kb).map(c=>c.label+' ('+c.n+')').join(', ');
-      return {html:'Maaf, aku belum menemukan produk yang cocok dengan <strong>"'+esc(raw)+'"</strong> di toko saat ini 😅<br>Kategori yang ada: '+esc(cats)+'.<br>Coba kata kunci lain atau tanya CS ya.', chips:['Produk terbaru','Semua kategori','Hubungi CS'], miss:true};
+      return {html:'Yah, informasi atau produk yang kamu maksud belum ketemu nih di sini sekarang 😅 Mungkin ada typo atau memang belum tersedia.<br>Coba pakai kata kunci lain ya—entah itu soal produk, promo, atau info toko—atau langsung chat CS kalau kamu lagi cari sesuatu yang spesifik!', chips:['Produk terbaru','Semua kategori','Hubungi CS'], miss:true, notFound:true};
     }
   }
   if(money.max) list = list.filter(p=>Number(p.price)<=money.max);
   if(money.min) list = list.filter(p=>Number(p.price)>=money.min);
-  if(wantDisc) list = list.filter(p=>Number(p.discount)>0 || Number(p.oldPrice)>Number(p.price));
+  if(wantDisc) list = list.filter(p=>discPercent(p)>0);
   if(wantStock && any('habis')) list = list.filter(p=>Number(p.stock)<=0);
   else if(wantStock && !matched) list = list.filter(p=>Number(p.stock)>0);
+  if(!list.length && wantDisc) return {html:'Saat ini belum ada produk yang sedang diskon'+(matched||money.max||money.min?' untuk kriteria itu':'')+' 🙏 Daftar ini selalu mengikuti data toko, jadi cek lagi nanti ya.', chips:['Produk terbaru','Promo & voucher'], keepLocal:true};
   if(!list.length) return {html:'Belum ada produk yang cocok dengan kriteria itu'+(money.max?' (maks '+rp(money.max)+')':'')+' 🙏 Coba naikkan budget atau ganti kategori.', chips:['Produk termurah','Semua kategori']};
   if(wantNew && !matched){ const order = kb.products; list = list.slice().sort((a,b)=>order.indexOf(a)-order.indexOf(b)); }
   else if(wantCheap && !wantExp) list.sort((a,b)=>a.price-b.price);
   else if(wantExp) list.sort((a,b)=>b.price-a.price);
   else if(wantBest) list.sort((a,b)=>Number(b.rating)-Number(a.rating));
-  else if(wantDisc) list.sort((a,b)=>Number(b.discount)-Number(a.discount));
+  else if(wantDisc) list.sort((a,b)=>discPercent(b)-discPercent(a));
   const strong = matched && AI.lastScores && (AI.lastScores.length===1 || AI.lastScores[0].s >= AI.lastScores[1].s*1.8) && !wantCheap && !wantExp && !money.max && !money.min && !wantNew && !any('semua','kategori');
   if(strong || (matched && list.length===1)) return aiProductDetail(list[0], S, any);
-  const top = list.slice(0,5);
+  const lim = wantDisc ? 8 : 5;
+  const top = list.slice(0,lim);
   AI.ctx.product = top[0];
-  const head = wantNew ? '🆕 Produk terbaru di toko:' : wantCheap ? '💸 Pilihan paling terjangkau:' : wantExp ? '👑 Produk premium:' : wantBest ? '⭐ Rekomendasi rating terbaik:' : wantDisc ? '🔥 Produk yang sedang diskon:' : matched ? 'Ini produk yang cocok:' : 'Beberapa produk kami:';
-  return {html:head+(money.max?' (maks '+rp(money.max)+')':'')+top.map(aiCard).join('')+(list.length>5?'<div style="font-size:11px;margin-top:6px;opacity:.75">+'+(list.length-5)+' produk lainnya, tulis nama/kategori untuk mempersempit.</div>':''), chips:['Termurah','Yang diskon','Rating tertinggi','Produk terbaru']};
+  const head = wantNew ? '🆕 Produk terbaru di toko:' : wantCheap ? '💸 Pilihan paling terjangkau:' : wantExp ? '👑 Produk premium:' : wantBest ? '⭐ Rekomendasi rating terbaik:' : wantDisc ? '🔥 Ada '+list.length+' produk yang sedang diskon (diskon terbesar di atas):' : matched ? 'Ini produk yang cocok:' : 'Beberapa produk kami:';
+  return {html:head+(money.max?' (maks '+rp(money.max)+')':'')+top.map(aiCard).join('')+(list.length>lim?'<div style="font-size:11px;margin-top:6px;opacity:.75">+'+(list.length-lim)+' produk lainnya, tulis nama/kategori untuk mempersempit.</div>':''), chips:['Termurah','Yang diskon','Rating tertinggi','Produk terbaru'], keepLocal:wantDisc};
 }
 function aiOfferLine(src){
   const us = visibleToUser(src), c = claimCheck(src);
@@ -6324,7 +6332,83 @@ function aiSite(S, any){
   if(any('tentang','siapa','profil','toko ini','farenstore','faren store')) return aiLines(['🏬 '+aiB('Faren Store 7'),'Toko online dengan produk '+Object.keys(CAT_LABEL).filter(k=>k!=='semua').map(k=>CAT_LABEL[k]).join(', ')+'. Ada promo spesial, voucher, gratis ongkir, pelacakan resi, dan banyak metode pembayaran.']);
   return null;
 }
+/* =========================================================
+   KOREKSI TYPO — meluruskan kata yang salah ketik lalu menjawab
+   (contoh: "dksook" -> "diskon"). Kamus diambil LIVE dari data toko.
+   ========================================================= */
+const AI_PRIO_WORDS = 'diskon promo voucher kupon cashback potongan ongkir pengiriman pembayaran transfer rekening produk termurah murah termahal terbaru terlaris rekomendasi kategori katalog stok warna ukuran spesifikasi harga rating keranjang checkout pesanan lacak garansi retur kontak alamat wishlist sepatu kemeja jaket celana hijab gamis fashion pria wanita muslim belanja hemat tersedia'.split(' ');
+function aiDL(a, b, max){
+  const n = a.length, m = b.length; if(Math.abs(n-m) > max) return max+1;
+  let pp = null, p = []; for(let j=0;j<=m;j++) p[j] = j;
+  for(let i=1;i<=n;i++){
+    const c = [i]; let rowMin = i;
+    for(let j=1;j<=m;j++){
+      const cost = a[i-1]===b[j-1] ? 0 : 1;
+      let v = Math.min(p[j]+1, c[j-1]+1, p[j-1]+cost);
+      if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) v = Math.min(v, pp[j-2]+1);
+      c[j] = v; if(v < rowMin) rowMin = v;
+    }
+    if(rowMin > max) return max+1;
+    pp = p; p = c;
+  }
+  return p[m];
+}
+function aiVocab(){
+  const known = new Set(), targets = [], seen = new Set();
+  const addKnown = t=>aiNorm(t).split(' ').forEach(w=>{ if(w) known.add(w); });
+  const addTarget = (t, force)=>aiNorm(t).split(' ').forEach(w=>{ if(w.length>=4 && !/\d/.test(w) && (force || !AI_STOP.has(w)) && !seen.has(w)){ seen.add(w); targets.push(w); known.add(w); } });
+  AI_PRIO_WORDS.forEach(w=>addTarget(w,true));
+  try{ Object.keys(AI_CON).forEach(w=>addTarget(w,true)); }catch(e){}
+  try{ AI_Q_STOP.forEach(w=>known.add(w)); }catch(e){}
+  AI_STOP.forEach(w=>known.add(w));
+  Object.keys(AI_SYN).forEach(k=>{ addTarget(k,true); AI_SYN[k].forEach(w=>addTarget(w,true)); });
+  try{ AI_KB.forEach(e=>e.q.forEach(addTarget)); }catch(e){}
+  try{
+    const kb = aiKB();
+    kb.products.forEach(p=>{
+      addTarget(p.name); addTarget(p.brand||''); addTarget(catLabel(p));
+      addTarget([].concat(p.colors||[], p.sizes||[]).join(' '));
+      addTarget((p.specs||[]).map(x=>x.v).join(' '));
+      addKnown(p.desc||'');
+    });
+    kb.promos.forEach(x=>addTarget(x.title||'')); kb.vouchers.forEach(x=>addTarget(x.title||''));
+    kb.pay.forEach(x=>addTarget(x.name||''));
+  }catch(e){}
+  return {known:known, targets:targets};
+}
+function aiFixTypos(q, loose){
+  const V = aiVocab(), changes = [];
+  const out = aiNorm(q).split(' ').filter(Boolean).map(w=>{
+    if(w.length<4 || /\d/.test(w) || V.known.has(w)) return w;
+    const maxD = loose ? Math.min(3, Math.round(w.length*0.5)) : Math.max(1, Math.floor(w.length/3));
+    let best = null, bd = 99;
+    for(const t of V.targets){
+      if(Math.abs(t.length-w.length) > maxD) continue;
+      if(t[0]!==w[0] && !(loose && t[t.length-1]===w[w.length-1])) continue;
+      const d = aiDL(w, t, maxD);
+      if(d <= maxD && d < bd){ bd = d; best = t; if(d===1) break; }
+    }
+    if(best){ changes.push([w, best]); return best; }
+    return w;
+  });
+  return {text: out.join(' '), changes: changes};
+}
+function aiIsNotFound(r){ return !!(r && (r.miss || r.notFound)); }
+function aiTypoNote(ch){ return '🔎 Sepertinya maksud kamu '+ch.map(c=>'<b>'+esc(c[1])+'</b> (bukan “'+esc(c[0])+'”)').join(', ')+'. Ini jawabannya:<br>'; }
 function aiAnswer(raw){
+  const q = String(raw||'').trim();
+  if(!q) return aiAnswerCore(raw);
+  let fx = null;
+  try{ fx = aiFixTypos(q, false); }catch(e){ console.error(e); }
+  if(fx && fx.changes.length){ const r1 = aiAnswerCore(fx.text); if(!aiIsNotFound(r1)){ r1.html = aiTypoNote(fx.changes)+r1.html; return r1; } }
+  const res = aiAnswerCore(q);
+  if(!aiIsNotFound(res)) return res;
+  let fx2 = null;
+  try{ fx2 = aiFixTypos(q, true); }catch(e){ console.error(e); }
+  if(fx2 && fx2.changes.length && (!fx || fx2.text!==fx.text)){ const r2 = aiAnswerCore(fx2.text); if(!aiIsNotFound(r2)){ r2.html = aiTypoNote(fx2.changes)+r2.html; return r2; } }
+  return res;
+}
+function aiAnswerCore(raw){
   const q = String(raw||'').trim();
   if(!q) return {html:'Tulis pertanyaanmu ya 😊', chips:[]};
   const S = aiNorm(q), T = new Set(S.split(' ').filter(Boolean));
@@ -6337,6 +6421,7 @@ function aiAnswer(raw){
   if(any('terima kasih','makasih','thanks','thx','terimakasih')) return {html:'Sama-sama! 😊 Kalau ada yang lain, tanya aja ya.', chips:aiChipsDefault()};
   if(any('dadah','bye','sampai jumpa')) return {html:'Sampai jumpa! Selamat berbelanja 🛍️', chips:[]};
   if(any('kamu siapa','siapa kamu','nama kamu','kamu ai','kamu bot')) return {html:'Aku '+esc(state.aiCfg.name||'Faren AI')+', asisten AI Faren Store 7 🤖. Aku membaca data toko secara langsung, jadi produk, promo, dan voucher terbaru selalu ikut terjawab.', chips:aiChipsDefault()};
+  if(any('diskon','sale','harga coret','potongan harga','obral') && !any('cara','bagaimana','kenapa','mengapa','apa itu','hitung','dihitung','kerja','voucher','kupon','kode','klaim','claim','promo','cashback','ongkir','bayar','member','syarat','aturan','berlaku','kedaluwarsa','expired')){ const rd = aiProducts(q, S, T, any); if(!rd.miss){ rd.keepLocal = true; return rd; } }
   { const ctxAttr = !!AI.ctx.product && any('harga','stok','warna','ukuran','spesifikasi','spek','rating','size','berapa') && !any('cara','bagaimana','kenapa','mengapa','aturan','kebijakan','website','web','situs','toko'); if(!ctxAttr){ const kb1 = aiKbAnswer(q, S, 0.72); if(kb1) return kb1; } }
   if(/fs7\s*-?\s*\d{6,10}/i.test(q) || /\b[A-Za-z]{0,6}\d{8,}\b/.test(q) || any('lacak','resi','pesanan saya','status pesanan','order saya','paket saya','tracking','kiriman')) return aiTrack(q);
   if(any('voucher saya','promo saya','kupon saya','voucher aku') || ((any('voucher','promo','kupon')) && any('punya','aktif saya','sisa','hangus','kedaluwarsa','expired','sudah klaim','udah klaim'))) return aiMine();
@@ -6355,8 +6440,8 @@ function aiAnswer(raw){
   if(r.miss){
     const kb2 = aiKbAnswer(q, S, 0.5); if(kb2) return kb2;
     const sg = aiSuggest(q);
-    if(sg.length) return {html:'Hmm, aku belum menemukan jawaban yang pas untuk <strong>“'+esc(q)+'”</strong> 🤔<br>Mungkin maksud Kakak salah satu ini? Klik pertanyaannya, atau tulis ulang dengan kata lain ya.', chips:sg};
-    return {html:r.html, chips:r.chips};
+    if(sg.length) return {notFound:true, html:'Hmm, aku belum menemukan jawaban yang pas untuk <strong>“'+esc(q)+'”</strong> 🤔<br>Mungkin maksud Kakak salah satu ini? Klik pertanyaannya, atau tulis ulang dengan kata lain ya.', chips:sg};
+    return {html:r.html, chips:r.chips, notFound:true};
   }
   return r;
 }
@@ -6396,7 +6481,7 @@ function aiAddMsg(role, html, chips){
 function aiAsk(text){ $('#aiInput').value = text; aiSend(); }
 function aiKnowledgeText(){
   const kb = aiKB();
-  return 'PRODUK:\n'+kb.products.map(p=>p.name+' | '+catLabel(p)+' | '+rp(p.price)+' | stok '+p.stock+' | '+(p.desc||'')).join('\n')+
+  return 'PRODUK:\n'+kb.products.map(p=>p.name+' | '+catLabel(p)+' | '+rp(p.price)+(discPercent(p)>0?' | DISKON '+discPercent(p)+'%'+(Number(p.oldPrice)>Number(p.price)?' (harga normal '+rp(p.oldPrice)+')':''):'')+' | stok '+p.stock+' | '+(p.desc||'')).join('\n')+
     '\nPROMO:\n'+kb.promos.filter(p=>Number(p.active)===1).map(p=>p.title+' | '+p.code+' | '+p.desc).join('\n')+
     '\nVOUCHER:\n'+kb.vouchers.filter(v=>Number(v.active)===1).map(v=>v.title+' | '+v.code+' | '+(v.desc||'')).join('\n')+
     '\nPEMBAYARAN:\n'+kb.pay.filter(m=>Number(m.active)===1).map(m=>m.name+' | '+(m.accNo||'')).join('\n')+
@@ -6536,7 +6621,7 @@ async function aiSend(){
   $('#aiBody').appendChild(typing); $('#aiBody').scrollTop = 1e6;
   let res;
   try{ res = aiAnswer(q); }catch(e){ console.error(e); res = {html:'Maaf, terjadi kendala saat memproses pertanyaanmu. Coba lagi ya 🙏', chips:aiChipsDefault()}; }
-  if(aiHasKey() && !aiLocalOnly(q)){
+  if(aiHasKey() && !aiLocalOnly(q) && !res.keepLocal){
     try{ const llm = await aiLLM(q); if(llm){ res = {html:aiFmt(llm.text), chips:[]}; res.miss = false; } }catch(e){ console.error(e); }
   }
   if(res.miss){ const rem = await aiRemote(q); if(rem) res = {html:esc(rem).replace(/\n/g,'<br>'), chips:aiChipsDefault()}; }

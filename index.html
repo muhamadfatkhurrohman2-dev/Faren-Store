@@ -1290,6 +1290,19 @@ body.dark .soc-chip.ig{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 @keyframes ordFlash{0%,100%{background:var(--bg)}50%{background:rgba(185,138,62,.22)}}
 @media(max-width:640px){.order-banner{top:64px;right:10px;left:10px;max-width:none}}
 </style>
+<style>
+/* ===== TANDA DISKON PRODUK ===== */
+.disc-sticker{position:absolute;left:0;bottom:14px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:6px 12px 6px 10px;border-radius:0 14px 14px 0;background:linear-gradient(135deg,#ff2e4d 0%,#ff6a2b 100%);color:#fff;line-height:1;text-align:center;box-shadow:0 6px 16px rgba(255,46,77,.45);pointer-events:none;overflow:hidden;animation:discPulse 2.2s ease-in-out infinite}
+.disc-sticker::after{content:'';position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:discShine 3.2s ease-in-out infinite}
+.disc-sticker small{position:relative;z-index:1;font-size:8.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.95;margin-bottom:3px}
+.disc-sticker b{position:relative;z-index:1;font-size:20px;font-weight:900;letter-spacing:-.5px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.disc-sticker b i{font-style:normal;font-size:12px;font-weight:800;margin-left:1px}
+.disc-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,#ff2e4d,#ff6a2b);color:#fff;font-size:12px;font-weight:800;letter-spacing:.4px;line-height:1.2;box-shadow:0 4px 12px rgba(255,46,77,.35);vertical-align:middle}
+@keyframes discPulse{0%,100%{box-shadow:0 6px 16px rgba(255,46,77,.45)}50%{box-shadow:0 6px 24px rgba(255,106,43,.75)}}
+@keyframes discShine{0%,55%{left:-70%}100%{left:130%}}
+@media(max-width:640px){.disc-sticker{min-width:48px;padding:5px 9px 5px 7px;bottom:10px;border-radius:0 12px 12px 0}.disc-sticker b{font-size:16px}.disc-sticker small{font-size:7.5px}}
+@media(prefers-reduced-motion:reduce){.disc-sticker,.disc-sticker::after{animation:none}}
+</style>
 </head>
 <body>
 
@@ -2496,6 +2509,23 @@ function isVoucherExpired(v){
 /* =========================================================
    PRODUK
    ========================================================= */
+/* ===== Tanda diskon: hitung persen & buat tampilan ===== */
+function discPercent(p, price, oldP){
+  const d = Math.round(Number(p && p.discount) || 0);
+  if(d > 0 && d <= 100) return d;
+  const o = Number(oldP !== undefined ? oldP : (p && p.oldPrice)) || 0;
+  const c = Number(price !== undefined ? price : (p && p.price)) || 0;
+  if(o > c && c >= 0) return Math.round((o - c) / o * 100);
+  return 0;
+}
+function discStickerHTML(p){
+  const d = discPercent(p);
+  return d > 0 ? '<div class="disc-sticker"><small>Diskon</small><b>'+d+'<i>%</i></b></div>' : '';
+}
+function discChipHTML(p, price, oldP){
+  const d = discPercent(p, price, oldP);
+  return d > 0 ? '<span class="disc-chip">🔥 DISKON '+d+'%</span>' : '';
+}
 function productCardHTML(p){
   const badge = p.badge ? '<div class="product-badge badge-'+p.badge+'">'+(BADGE_LABEL[p.badge]||p.badge)+'</div>' : '';
   const wish = state.wishlist.includes(p.id) ? 'active' : '';
@@ -2504,7 +2534,7 @@ function productCardHTML(p){
   return '<div class="product-card" onclick="openProduct(\''+p.id+'\')">'+
     badge +
     '<button class="wishlist-btn '+wish+'" onclick="event.stopPropagation();toggleWishlist(\''+p.id+'\')">❤</button>'+
-    '<div class="product-img">'+img+'</div>'+
+    '<div class="product-img">'+img+discStickerHTML(p)+'</div>'+
     '<div class="product-info">'+
       '<div class="product-category">'+catLabel(p)+'</div>'+
       '<div class="product-name">'+esc(p.name)+'</div>'+
@@ -2786,7 +2816,7 @@ function renderProductModal(){
        '<div class="product-category">'+catLabel(p)+' · '+esc(p.brand||'')+'</div>'+
        '<h2>'+esc(p.name)+'</h2>'+
        '<div class="product-rating"><span class="stars">★★★★★</span><span>'+(p.rating||4.8)+' / 5</span><span>·</span><span>Stok '+(variantStock(p,pdState.color,pdState.size)!==null?variantStock(p,pdState.color,pdState.size):(p.stock||0))+'</span></div>'+
-       '<div class="pd-price">'+rp(price)+old+'</div>'+
+       '<div class="pd-price">'+rp(price)+old+discChipHTML(p, price, oldV)+'</div>'+
        '<p class="pd-desc">'+esc(p.desc||'')+'</p>'+
        colors + sizes +
        specs +

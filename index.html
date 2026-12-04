@@ -1971,6 +1971,60 @@ html body.bn-own.bn-flow .logo .logo-text .ln b,html body.bn-own.bn-flow .footer
 @media(min-width:769px){.cm-panel{bottom:210px}}
 @media(max-width:768px){.cm-fab{bottom:calc(var(--mnav-h,62px) + env(safe-area-inset-bottom) + 70px)}}
 </style>
+<style id="faren-patch-css">
+/* ===== Banner slider dinamis (diatur dari dashboard) ===== */
+.hero.hero-empty{display:none!important}
+.hero .slide{overflow:hidden}
+.hero .slide::before{content:'';position:absolute;right:-90px;top:-110px;width:360px;height:360px;border-radius:50%;border:54px solid rgba(255,255,255,.07);pointer-events:none}
+.hero .slide::after{content:'';position:absolute;left:36%;bottom:-160px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.hero .slide .slide-emoji{filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));animation:bnFloat 5s ease-in-out infinite;z-index:1;opacity:.34}
+@keyframes bnFloat{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
+@media(prefers-reduced-motion:reduce){.hero .slide .slide-emoji{animation:none}}
+.hero .slide .eyebrow{display:inline-block;padding:5px 12px;border-radius:999px}
+.hero .slide.has-img{color:#fff}
+.hero .slide.has-img .slide-emoji{display:none}
+.hero .slide-content button{box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.hero .slide-content button:hover{transform:translateY(-2px)}
+.hero .slide.active{z-index:1}
+.hero .slide:not(.active){pointer-events:none}
+.hero .slider-dots{z-index:5}
+/* ===== Chat komunitas: gambar & suara ===== */
+.cm-panel .cs-input .cm-att{background:var(--bg);color:var(--text);border:1px solid var(--border);font-size:18px;padding:0}
+.cm-panel .cs-input .cm-att:hover{border-color:#059669}
+.cm-rec{display:none;flex:1;align-items:center;gap:10px;min-width:0}
+.cs-input.rec>:not(.cm-rec){display:none!important}
+.cs-input.rec .cm-rec{display:flex}
+.cm-rec b{font-variant-numeric:tabular-nums;font-size:15px}
+.cm-rec small{flex:1;color:var(--text-light);font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-rec-dot{width:11px;height:11px;border-radius:50%;background:#EF4444;animation:cmPulse 1s infinite;flex-shrink:0}
+@keyframes cmPulse{50%{opacity:.25;transform:scale(.8)}}
+.cm-img{display:block;max-width:100%;max-height:240px;border-radius:10px;margin:2px 0 4px;cursor:zoom-in;object-fit:cover}
+.cm-voice{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
+.cm-voice audio{height:36px;width:200px;max-width:100%}
+.cm-voice .cm-dur{font-size:11px;opacity:.8}
+.cm-cap{margin-top:3px}
+.cm-zoom{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.cm-zoom img{max-width:100%;max-height:100%;border-radius:10px}
+/* ===== Dashboard: editor banner & moderasi chat ===== */
+.bn-item{border:1px solid var(--border);border-radius:12px;margin:10px 0;background:var(--bg);overflow:hidden}
+.bn-item.bn-off{opacity:.62}
+.bn-item>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.bn-item>summary::-webkit-details-marker{display:none}
+.bn-sw{width:50px;height:36px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px}
+.bn-t{flex:1;min-width:0}
+.bn-t b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-t small{display:block;font-size:11.5px;color:var(--text-light)}
+.bn-body{padding:6px 14px 14px;border-top:1px solid var(--border)}
+.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.bn-grid .full{grid-column:1/-1}
+.bn-grid label{font-size:11.5px;color:var(--text-light);display:block}
+@media(max-width:640px){.bn-grid{grid-template-columns:1fr}}
+.cma-list{max-height:420px;overflow:auto;margin-top:8px}
+.cma-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}
+.cma-b{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.cma-b small{display:block;color:var(--text-light);font-size:11px}
+.cma-thumb{max-width:90px;max-height:70px;border-radius:8px;display:block;margin-top:4px}
+</style>
 </head>
 <body>
 
@@ -2022,12 +2076,7 @@ html body.bn-own.bn-flow .logo .logo-text .ln b,html body.bn-own.bn-flow .footer
   <div class="feature-top-card" role="button" tabindex="0" onclick="openSupportInfo()" aria-label="Info support 24/7"><div class="feature-top-icon">🎧</div><div class="feature-top-text"><h4>Support 24/7</h4><p>Tim CS siap membantu kapan saja</p></div></div>
 </div>
 
-<div class="hero" id="hero">
-  <div class="slide slide-1 active"><div class="slide-content"><div class="eyebrow">New Season Fashion 2026</div><h2>Diskon Hingga 50%</h2><p>Koleksi fashion pria, wanita &amp; hijab pilihan dengan kualitas premium.</p><button onclick="filterByNav('fashion')">Belanja Sekarang →</button></div><div class="slide-emoji">👗</div></div>
-  <div class="slide slide-2"><div class="slide-content"><div class="eyebrow">Men's Edit</div><h2>OOTD Pria Terbaru</h2><p>Kemeja, jaket, dan chino untuk gaya santai maupun formal.</p><button onclick="filterByNav('sub:pria')">Lihat Koleksi Pria →</button></div><div class="slide-emoji">👔</div></div>
-  <div class="slide slide-3"><div class="slide-content"><div class="eyebrow">Step Up Your Style</div><h2>Sepatu &amp; Tas Pilihan</h2><p id="slideShipText">Lengkapi penampilanmu. Belanja min. Rp 350.000, ongkir gratis!</p><button onclick="filterByNav('sub:sepatu')">Lihat Sepatu →</button></div><div class="slide-emoji">👟</div></div>
-  <div class="slider-dots" id="sliderDots"><span class="active" data-slide="0"></span><span data-slide="1"></span><span data-slide="2"></span></div>
-</div>
+<div class="hero" id="hero" aria-roledescription="carousel"></div>
 
 <div class="seg-home" id="segHome"></div>
 <div class="promo-section" id="promoSection">
@@ -2037,8 +2086,8 @@ html body.bn-own.bn-flow .logo .logo-text .ln b,html body.bn-own.bn-flow .footer
   </div>
   <div class="promo-scroll" id="promoScroll"></div>
   <div class="buy-banner" role="banner">
-    <div class="bb-text"><span class="bb-kicker">Koleksi Fashion Pilihan</span><h3>Belanja sekarang, tampil lebih percaya diri</h3><p>Produk berkualitas, pengiriman cepat, pembayaran aman &amp; lengkap.</p></div>
-    <button type="button" class="bb-btn" onclick="filterByNav('semua');var g=document.getElementById('productsHeader');if(g)g.scrollIntoView({behavior:'smooth'})">Belanja Sekarang →</button>
+    <div class="bb-text"><span class="bb-kicker" id="bbKicker">Koleksi Fashion Pilihan</span><h3 id="bbTitle">Belanja sekarang, tampil lebih percaya diri</h3><p id="bbText">Produk berkualitas, pengiriman cepat, pembayaran aman &amp; lengkap.</p></div>
+    <button type="button" class="bb-btn" id="bbBtn" onclick="bnGo(this.dataset.go||'semua')" data-go="semua">Belanja Sekarang →</button>
   </div>
 </div>
 
@@ -2053,8 +2102,8 @@ html body.bn-own.bn-flow .logo .logo-text .ln b,html body.bn-own.bn-flow .footer
 </div>
 <div class="products-grid" id="productsGrid"></div>
 
-<div class="shopping-banner">
-  <div class="shopping-banner-content"><div class="eyebrow">Fashion Deals</div><h2>Tampil Stylish, Harga Tetap Hemat</h2><p>Fashion pria, wanita, hijab, sepatu &amp; tas — diskon hingga 70% + gratis ongkir.</p><button class="shopping-banner-btn" onclick="filterByNav('promo')">Belanja Sekarang →</button></div>
+<div class="shopping-banner" id="shopBannerBox">
+  <div class="shopping-banner-content"><div class="eyebrow" id="sbEyebrow">Fashion Deals</div><h2 id="sbTitle">Tampil Stylish, Harga Tetap Hemat</h2><p id="sbText">Fashion pria, wanita, hijab, sepatu &amp; tas — diskon hingga 70% + gratis ongkir.</p><button class="shopping-banner-btn" id="sbBtn" data-go="promo" onclick="bnGo(this.dataset.go||'promo')">Belanja Sekarang →</button></div>
   <div class="shopping-banner-stats"><div class="sb-stat"><div class="num">5K+</div><div class="label">Item Fashion</div></div><div class="sb-stat"><div class="num">1M+</div><div class="label">Pelanggan</div></div><div class="sb-stat"><div class="num">4.9★</div><div class="label">Rating</div></div></div>
 </div>
 
@@ -2099,7 +2148,14 @@ html body.bn-own.bn-flow .logo .logo-text .ln b,html body.bn-own.bn-flow .footer
 <div id="cmPanel" class="cs-panel cm-panel" role="dialog" aria-label="Chat komunitas">
   <div class="cs-head cm-head"><div class="cs-ava cm-ava"><img id="cmHeadImg" alt="" onerror="this.onerror=null;this.src=DEFAULT_CM_LOGO"></div><div class="cs-ht"><b id="cmHeadName">Komunitas Faren Store</b><small id="cmStatus">Khusus pengguna terdaftar</small></div><button type="button" class="cs-x" onclick="cmToggle(false)" aria-label="Tutup">✕</button></div>
   <div class="cs-body" id="cmBody"></div>
-  <div class="cs-input" id="cmInputRow"><textarea id="cmInput" rows="1" maxlength="500" placeholder="Tulis pesan untuk komunitas…"></textarea><button type="button" onclick="cmSend()" aria-label="Kirim pesan">➤</button></div>
+  <div class="cs-input" id="cmInputRow">
+    <button type="button" class="cm-att" id="cmImgBtn" onclick="cmPickImage()" aria-label="Kirim gambar" title="Kirim gambar">📷</button>
+    <input type="file" id="cmImgFile" accept="image/*" hidden onchange="cmImageChosen(event)">
+    <textarea id="cmInput" rows="1" maxlength="500" placeholder="Tulis pesan untuk komunitas…"></textarea>
+    <button type="button" class="cm-att" id="cmMicBtn" onclick="cmRecStart()" aria-label="Rekam pesan suara" title="Rekam pesan suara">🎤</button>
+    <button type="button" id="cmSendBtn" onclick="cmSend()" aria-label="Kirim pesan">➤</button>
+    <div class="cm-rec" id="cmRec"><span class="cm-rec-dot"></span><b id="cmRecT">0:00</b><small>Merekam… (maks. 30 dtk)</small><button type="button" class="cm-att" onclick="cmRecCancel()" aria-label="Batalkan rekaman">✕</button><button type="button" onclick="cmRecStop()" aria-label="Kirim pesan suara">➤</button></div>
+  </div>
 </div>
 <div class="m-sheet" id="mAccSheet"><div class="m-sheet-bg" onclick="mCloseAcc()"></div><div class="m-sheet-panel"><h3>Akun Saya <button type="button" onclick="mCloseAcc()" aria-label="Tutup">✕</button></h3><div id="mAccBody"></div></div></div>
 <div class="m-sheet" id="mCatSheet"><div class="m-sheet-bg" onclick="mCloseCat()"></div><div class="m-sheet-panel"><h3>Kategori <button type="button" onclick="mCloseCat()" aria-label="Tutup">✕</button></h3><div id="mCatGrid"></div></div></div>
@@ -2929,6 +2985,47 @@ const DEFAULT_CM_PROMOS = [
 const DEFAULT_CM_NAME = 'Komunitas Faren Store';
 const DEFAULT_CM_WELCOME = 'Selamat bergabung di Komunitas Faren Store! Terima kasih telah menjadi bagian dari keluarga besar kami. Nantikan info koleksi terbaru dan promo spesial khusus di sini.';
 const DEFAULT_CM_LOGO = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#34D399'/><stop offset='.55' stop-color='#059669'/><stop offset='1' stop-color='#064E3B'/></linearGradient><linearGradient id='y' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#FDE68A'/><stop offset='1' stop-color='#F59E0B'/></linearGradient><radialGradient id='h' cx='.28' cy='.18' r='.85'><stop offset='0' stop-color='#fff' stop-opacity='.4'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><circle cx='64' cy='64' r='62' fill='url(#g)'/><circle cx='64' cy='64' r='62' fill='url(#h)'/><circle cx='64' cy='64' r='55' fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='1.5'/><circle cx='36' cy='55' r='10' fill='#fff' fill-opacity='.72'/><path d='M16 99c0-14 9-24 20-24s20 10 20 24z' fill='#fff' fill-opacity='.72'/><circle cx='92' cy='55' r='10' fill='#fff' fill-opacity='.72'/><path d='M72 99c0-14 9-24 20-24s20 10 20 24z' fill='#fff' fill-opacity='.72'/><circle cx='64' cy='45' r='14' fill='#fff'/><path d='M36 103c0-18 12-31 28-31s28 13 28 31z' fill='#fff'/><path d='M88 74h22a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7h-7l-8 8v-8h-7a7 7 0 0 1-7-7V81a7 7 0 0 1 7-7z' fill='url(#y)' stroke='#064E3B' stroke-width='3' stroke-linejoin='round'/><circle cx='93' cy='87.500' r='2.600' fill='#064E3B'/><circle cx='99' cy='87.500' r='2.600' fill='#064E3B'/><circle cx='105' cy='87.500' r='2.600' fill='#064E3B'/></svg>`);
+/* ===== Banner utama (slider) & banner promo: bisa diedit di dashboard ===== */
+const BN_HL = 'radial-gradient(520px 320px at 88% 18%,rgba(255,255,255,.2),transparent 70%),';
+const BN_THEMES = {
+  royal:  {n:'Royal Indigo',  bg:BN_HL+'linear-gradient(120deg,#1E1B6B 0%,#4338CA 55%,#7C3AED 100%)', fg:'#fff',    bb:'#fff',    bf:'#3730A3', ey:'rgba(255,255,255,.16)'},
+  gold:   {n:'Emas Mewah',    bg:BN_HL+'linear-gradient(120deg,#B45309 0%,#F59E0B 55%,#FCD34D 100%)', fg:'#2A1700', bb:'#2A1700', bf:'#FDE68A', ey:'rgba(42,23,0,.12)'},
+  emerald:{n:'Hijau Emerald', bg:BN_HL+'linear-gradient(120deg,#064E3B 0%,#059669 55%,#34D399 100%)', fg:'#fff',    bb:'#fff',    bf:'#065F46', ey:'rgba(255,255,255,.18)'},
+  rose:   {n:'Merah Rose',    bg:BN_HL+'linear-gradient(120deg,#9F1239 0%,#E11D48 55%,#FB7185 100%)', fg:'#fff',    bb:'#fff',    bf:'#9F1239', ey:'rgba(255,255,255,.18)'},
+  ocean:  {n:'Biru Laut',     bg:BN_HL+'linear-gradient(120deg,#0C4A6E 0%,#0284C7 55%,#38BDF8 100%)', fg:'#fff',    bb:'#fff',    bf:'#075985', ey:'rgba(255,255,255,.18)'},
+  night:  {n:'Hitam Emas',    bg:'radial-gradient(520px 320px at 88% 18%,rgba(246,210,122,.28),transparent 70%),linear-gradient(120deg,#0B0B12 0%,#1F1B2E 55%,#3A2E1F 100%)', fg:'#F5E6C0', bb:'#F6D27A', bf:'#2A1A00', ey:'rgba(246,210,122,.16)'},
+  sunset: {n:'Oranye Sunset', bg:BN_HL+'linear-gradient(120deg,#C2410C 0%,#F97316 50%,#FBBF24 100%)', fg:'#fff',    bb:'#fff',    bf:'#9A3412', ey:'rgba(255,255,255,.2)'},
+  neon:   {n:'Ungu Magenta',  bg:BN_HL+'linear-gradient(120deg,#3B0764 0%,#9D174D 55%,#F472B6 100%)', fg:'#fff',    bb:'#fff',    bf:'#831843', ey:'rgba(255,255,255,.18)'}
+};
+const BN_SHIP_DEFAULT = 'Lengkapi penampilanmu. Belanja min. Rp 350.000, ongkir gratis!';
+const BN_DEFAULTS = [
+  {id:'b1',on:1,eyebrow:'New Season Fashion 2026',title:'Diskon Hingga 50%',text:'Koleksi fashion pria, wanita & hijab pilihan dengan kualitas premium.',btn:'Belanja Sekarang →',go:'fashion',emoji:'👗',theme:'royal',image:''},
+  {id:'b2',on:1,eyebrow:'Men\'s Edit',title:'OOTD Pria Terbaru',text:'Kemeja, jaket, dan chino untuk gaya santai maupun formal.',btn:'Lihat Koleksi Pria →',go:'sub:pria',emoji:'👔',theme:'gold',image:''},
+  {id:'b3',on:1,eyebrow:'Step Up Your Style',title:'Sepatu & Tas Pilihan',text:BN_SHIP_DEFAULT,btn:'Lihat Sepatu →',go:'sub:sepatu',emoji:'👟',theme:'emerald',image:''},
+  {id:'b4',on:1,eyebrow:'Flash Sale 12.12',title:'Kilat! Voucher Spesial Akhir Tahun',text:'Klaim voucher dan nikmati potongan harga untuk belanja favoritmu sebelum kehabisan.',btn:'Ambil Voucher →',go:'promo',emoji:'⚡',theme:'rose',image:''},
+  {id:'b5',on:1,eyebrow:'Gratis Ongkir',title:'Kirim ke Seluruh Indonesia, Aman & Cepat',text:'Belanja nyaman dengan pengiriman terpercaya dan metode pembayaran yang lengkap.',btn:'Mulai Belanja →',go:'semua',emoji:'🚚',theme:'ocean',image:''},
+  {id:'b6',on:1,eyebrow:'Koleksi Muslim & Hijab',title:'Tampil Anggun Setiap Hari',text:'Hijab, gamis, dan busana muslim pilihan dengan bahan adem dan nyaman dipakai.',btn:'Lihat Koleksi →',go:'sub:muslim',emoji:'🧕',theme:'night',image:''}
+];
+const PB_DEFAULTS = {
+  buy:{kicker:'Koleksi Fashion Pilihan',title:'Belanja sekarang, tampil lebih percaya diri',text:'Produk berkualitas, pengiriman cepat, pembayaran aman & lengkap.',btn:'Belanja Sekarang →',go:'semua'},
+  shop:{kicker:'Fashion Deals',title:'Tampil Stylish, Harga Tetap Hemat',text:'Fashion pria, wanita, hijab, sepatu & tas — diskon hingga 70% + gratis ongkir.',btn:'Belanja Sekarang →',go:'promo'}
+};
+function bnNorm(arr){
+  const src = Array.isArray(arr) ? arr : BN_DEFAULTS, seen = {}, t = v => typeof v==='string' ? v.trim() : '';
+  return src.filter(b=>b && typeof b==='object').slice(0,12).map((b,k)=>{
+    let id = String(b.id || ('b'+(k+1))).replace(/[^\w-]/g,'').slice(0,24) || ('b'+(k+1));
+    while(seen[id]) id = (id+'x').slice(0,24); seen[id] = 1;
+    const img = t(b.image);
+    return {id:id, on:('on' in b) ? (cfgOn(b.on)?1:0) : 1, eyebrow:t(b.eyebrow).slice(0,40), title:t(b.title).slice(0,70) || 'Judul banner', text:t(b.text).slice(0,180),
+      btn:t(b.btn).slice(0,30), go:t(b.go).slice(0,40) || 'semua', emoji:t(b.emoji).slice(0,4), theme:BN_THEMES[b.theme] ? b.theme : 'royal', image:/^https:\/\//i.test(img) ? img.slice(0,600) : ''};
+  });
+}
+function pbNorm(p){
+  p = p || {};
+  const mk = (x,d) => { x = x || {}; const f = (k,n) => (typeof x[k]==='string' && x[k].trim()) ? x[k].trim().slice(0,n) : d[k];
+    return {on:('on' in x) ? (cfgOn(x.on)?1:0) : 1, kicker:f('kicker',40), title:f('title',80), text:f('text',200), btn:f('btn',30), go:f('go',40)}; };
+  return {buy:mk(p.buy,PB_DEFAULTS.buy), shop:mk(p.shop,PB_DEFAULTS.shop)};
+}
 function bannerRich(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }   /* **teks** = tebal */
 function normCfg(c){
   c = c || {};
@@ -2958,7 +3055,8 @@ function normCfg(c){
   const bm = c.bannermsg || {};
   const bmT = (v,d,n) => (typeof v==='string' && v.trim()) ? v.trim().slice(0,n) : d;
   const cmc0 = c.community || {};
-  o.community = {name:(typeof cmc0.name==='string' && cmc0.name.trim()) ? cmc0.name.trim().slice(0,30) : DEFAULT_CM_NAME, logo:(typeof cmc0.logo==='string') ? cmc0.logo : '', welcome:(typeof cmc0.welcome==='string' && cmc0.welcome.trim()) ? cmc0.welcome.trim().slice(0,300) : DEFAULT_CM_WELCOME, resetAt:Number(cmc0.resetAt)||0, ann:(Array.isArray(cmc0.ann) ? cmc0.ann : []).filter(a=>a && a.id && a.title).slice(-10), promos:(typeof cmc0.promos==='string' && cmc0.promos.trim()) ? cmc0.promos.slice(0,1500) : DEFAULT_CM_PROMOS};
+  o.community = {name:(typeof cmc0.name==='string' && cmc0.name.trim()) ? cmc0.name.trim().slice(0,30) : DEFAULT_CM_NAME, logo:(typeof cmc0.logo==='string') ? cmc0.logo : '', welcome:(typeof cmc0.welcome==='string' && cmc0.welcome.trim()) ? cmc0.welcome.trim().slice(0,300) : DEFAULT_CM_WELCOME, resetAt:Number(cmc0.resetAt)||0, hidden:(Array.isArray(cmc0.hidden) ? cmc0.hidden.filter(x=>typeof x==='string').slice(-600) : []), ann:(Array.isArray(cmc0.ann) ? cmc0.ann : []).filter(a=>a && a.id && a.title).slice(-10), promos:(typeof cmc0.promos==='string' && cmc0.promos.trim()) ? cmc0.promos.slice(0,1500) : DEFAULT_CM_PROMOS};
+  o.banners = bnNorm(c.banners); o.pbanner = pbNorm(c.pbanner);
   o.csAuto = ('csAuto' in c) ? (cfgOn(c.csAuto)?1:0) : 1;
   o.bannermsg = {on:('on' in bm) ? (cfgOn(bm.on)?1:0) : 1, text:bmT(bm.text,DEFAULT_BANNERMSG,80), title:bmT(bm.title,DEFAULT_BANNERTITLE,100), p1:bmT(bm.p1,DEFAULT_BANNERP1,300), p2:bmT(bm.p2,DEFAULT_BANNERP2,300)};
   const cpg = c.pages || {};
@@ -3209,6 +3307,7 @@ function applySiteCfg(skipRender){
   state.siteCfg = normCfg(state.siteCfg);
   const c = state.siteCfg;
   SECTION_DEFS.forEach(d=>document.body.classList.toggle('hs-'+d.k, !cfgOn(c.sections[d.k])));
+  try{ renderHero(); applyPromoBanners(); }catch(e){ console.warn(e); }
   applyTopMsg(); applyTopbar(); applyShipTexts();
   if(!navAllowed(state.filter)) state.filter = 'semua';
   renderNav(); renderChips(); fillCatSelects(); applyStoreBrand(); applyBrandLogo(); applyBrandName(); renderFooterLinks();
@@ -6648,6 +6747,7 @@ function renderAdminSite(){
     '<div class="site-row" style="flex-wrap:wrap;gap:8px"><div class="site-txt" style="flex:1;min-width:220px"><small>Lacak Pesanan (tulisan tidak bisa diubah)</small><input type="text" class="foot-in" value="Lacak Pesanan" disabled></div>'+
       '<select class="foot-in" style="width:auto;min-width:150px" onchange="setTopbarOn(\'track\',this.value===\'1\')"><option value="1"'+(c.topbar.track.on?' selected':'')+'>Aktif (tampil)</option><option value="0"'+(c.topbar.track.on?'':' selected')+'>Nonaktif</option></select></div>'+
     '<div class="site-actions"><button type="button" class="va-btn va-btn-edit" onclick="resetTopbar()">↩ Kembalikan semua ke bawaan</button></div></div>';
+  h += '<div id="bnBox">'+bnEditorHTML()+'</div><div id="pbBox">'+pbEditorHTML()+'</div>';
 
   const bmc = c.bannermsg;
   const bmIn = (lbl,key,val,max,multi) => '<div class="site-row"><div class="site-txt"><small>'+lbl+'</small>'+(multi
@@ -6665,7 +6765,7 @@ function renderAdminSite(){
   const cmIn = (lbl,key,val,max,multi) => '<div class="site-row"><div class="site-txt"><small>'+lbl+'</small>'+(multi
     ? '<textarea class="foot-in" rows="4" maxlength="'+max+'" onchange="setCommunityField(\''+key+'\',this.value)">'+esc(val)+'</textarea>'
     : '<input type="text" class="foot-in" maxlength="'+max+'" value="'+esc(val)+'" onchange="setCommunityField(\''+key+'\',this.value)">')+'</div></div>';
-  h += '<div class="site-card brand-card"><h4>👥 Komunitas (Chat Pembeli)</h4><p>Hanya pengguna terdaftar &amp; terverifikasi yang bisa membaca dan menulis. Riwayat tersimpan di Firestore dan <b>hanya direset lewat dashboard</b> (tidak ada reset otomatis).</p>'+
+  h += '<div class="site-card brand-card"><h4>👥 Komunitas (Chat Pembeli)</h4><p>Hanya pengguna terdaftar &amp; terverifikasi yang bisa membaca dan menulis. Anggota bisa kirim teks, <b>gambar</b>, dan <b>pesan suara</b>. Riwayat tersimpan di Firestore dan <b>hanya dihapus lewat dashboard</b> (tidak ada reset otomatis). Pengumuman &amp; chat admin yang kamu buat di sini tidak ikut terhapus.</p>'+
     siteRow('👥','Tampilkan Komunitas','Tombol &amp; jendela chat komunitas di toko (matikan untuk menyembunyikan)', swHTML('sections','community',cmOn,false))+
     '<div class="brand-edit"><div class="brand-prev"><img id="cmLogoPrev" src="'+esc(cmc.logo||DEFAULT_CM_LOGO)+'" alt="Logo komunitas"></div>'+
     '<div class="brand-ctl"><input type="file" id="cmLogoFile" accept="image/*" onchange="cmLogoUpload(event)">'+
@@ -6677,7 +6777,8 @@ function renderAdminSite(){
     cmIn('Kalimat ajakan produk baru (satu per baris; {nama} dan {harga} terisi otomatis)','promos',cmc.promos,1500,1)+
     '<div class="site-actions"><button type="button" class="va-btn va-btn-edit" onclick="resetCommunity()">↩ Kembalikan nama, logo &amp; sambutan ke bawaan</button></div>'+
     cmAnnAdminHTML()+
-    '<div class="site-actions"><button type="button" class="va-btn va-btn-del" onclick="cmResetNow()">🧹 Reset chat komunitas sekarang</button></div>'+
+    '<div id="cmaBox">'+cmaHTML()+'</div>'+
+    '<div class="site-actions"><button type="button" class="va-btn va-btn-del" onclick="cmResetNow()">🧹 Hapus semua chat anggota (pengumuman admin tetap)</button></div>'+
     '<p style="margin-top:6px;font-size:12px;color:var(--text-light)">'+(cmc.resetAt ? 'Terakhir direset: '+new Date(cmc.resetAt).toLocaleString('id-ID') : 'Belum pernah direset')+'. Untuk memilih chat lain yang ingin direset (termasuk Chat CS), buka tab <b>Chat CS</b> → <b>Reset Chat…</b></p>'+
     '<p style="margin-top:14px;font-size:12.5px;color:var(--text-light)"><b>Opsional — keamanan ketat di server.</b> Chat sudah langsung berfungsi tanpa langkah ini. Agar aturan “hanya akun terverifikasi yang boleh menulis” dijaga juga oleh Firebase, tempel aturan berikut di <b>Firebase Console → Firestore Database → Rules</b> (di dalam <code>match /databases/{database}/documents { … }</code>) lalu klik <b>Publish</b>:</p>'+
     '<pre class="ac-rules">'+esc(CM_RULES)+'</pre>'+
@@ -6837,7 +6938,7 @@ function cmLogoSaveUrl(){
 function cmLogoReset(){ if(!confirm('Kembalikan ke logo komunitas bawaan?')) return; cmLogoCommit('','Logo komunitas dikembalikan ke bawaan'); }
 function resetCommunity(){
   if(!confirm('Kembalikan nama, logo, dan sambutan komunitas ke bawaan?')) return;
-  const c = state.siteCfg = normCfg(state.siteCfg); c.community = {name:DEFAULT_CM_NAME, logo:'', welcome:DEFAULT_CM_WELCOME, promos:DEFAULT_CM_PROMOS, resetAt:c.community.resetAt||0, ann:c.community.ann||[]};
+  const c = state.siteCfg = normCfg(state.siteCfg); c.community = {name:DEFAULT_CM_NAME, logo:'', welcome:DEFAULT_CM_WELCOME, promos:DEFAULT_CM_PROMOS, resetAt:c.community.resetAt||0, hidden:c.community.hidden||[], ann:c.community.ann||[]};
   communitySaved('Komunitas dikembalikan ke bawaan');
 }
 function resetBannerMsg(){
@@ -7307,18 +7408,162 @@ function deleteUser(id){
 /* =========================================================
    SLIDER & LAIN-LAIN
    ========================================================= */
-let slideIdx = 0;
-function goSlide(i){
-  const slides = $$('.slide'), dots = $$('#sliderDots span');
-  slides.forEach((s,k)=>s.classList.toggle('active', k===i));
-  dots.forEach((d,k)=>d.classList.toggle('active', k===i));
-  slideIdx = i;
+/* ===== Slider banner utama: isi, tema & status aktif diatur dari dashboard ===== */
+(function(){
+  const st = document.createElement('style'); st.id = 'bannerThemeStyle';
+  st.textContent = Object.keys(BN_THEMES).map(k=>{ const t = BN_THEMES[k], p = '.hero .slide.bn-t-'+k;
+    return p+'{background:'+t.bg+';color:'+t.fg+'}'+p+' .slide-content button{background:'+t.bb+';color:'+t.bf+'}'+p+' .eyebrow{background:'+t.ey+'}'; }).join('\n');
+  document.head.appendChild(st);
+})();
+function heroSt(){ return window.__hero = window.__hero || {i:0, n:0, sig:''}; }
+function bnGo(go){ filterByNav(String(go||'semua')); }
+function renderHero(){
+  const hero = document.getElementById('hero'); if(!hero) return;
+  const H = heroSt(), act = normCfg(state.siteCfg).banners.filter(b=>b.on);
+  hero.classList.toggle('hero-empty', !act.length);
+  const sig = JSON.stringify(act); if(sig===H.sig) return;
+  H.sig = sig; H.n = act.length; if(H.i>=act.length) H.i = 0;
+  hero.innerHTML = act.map((b,k)=>{
+    const img = b.image ? ' style="background-image:linear-gradient(90deg,rgba(8,10,30,.72),rgba(8,10,30,.18)),url(\''+esc(b.image).replace(/'/g,'%27')+'\');background-size:cover;background-position:center"' : '';
+    const pid = (b.id==='b3' && b.text===BN_SHIP_DEFAULT) ? ' id="slideShipText"' : '';
+    return '<div class="slide bn-t-'+b.theme+(k===H.i?' active':'')+(b.image?' has-img':'')+'" data-bn="'+esc(b.id)+'"'+img+'><div class="slide-content">'+
+      (b.eyebrow ? '<div class="eyebrow">'+esc(b.eyebrow)+'</div>' : '')+'<h2>'+esc(b.title)+'</h2>'+
+      (b.text ? '<p'+pid+'>'+esc(b.text)+'</p>' : '')+
+      (b.btn ? '<button type="button" data-go="'+esc(b.go)+'">'+esc(b.btn)+'</button>' : '')+'</div>'+
+      (b.emoji ? '<div class="slide-emoji">'+esc(b.emoji)+'</div>' : '')+'</div>';
+  }).join('') + (act.length>1 ? '<div class="slider-dots" id="sliderDots">'+act.map((_,k)=>'<span class="'+(k===H.i?'active':'')+'" data-slide="'+k+'" role="button" aria-label="Banner '+(k+1)+'"></span>').join('')+'</div>' : '');
+  try{ applyShipTexts(); }catch(e){}
 }
-$('#sliderDots').addEventListener('click', e=>{
-  const s = e.target.closest('span[data-slide]');
-  if(s) goSlide(Number(s.dataset.slide));
-});
-setInterval(()=>{ goSlide((slideIdx+1)%3); }, 6000);
+function goSlide(i){
+  const H = heroSt(), slides = document.querySelectorAll('#hero .slide'), n = slides.length; if(!n) return;
+  i = ((i % n) + n) % n;
+  slides.forEach((x,k)=>x.classList.toggle('active', k===i));
+  document.querySelectorAll('#hero .slider-dots span').forEach((d,k)=>d.classList.toggle('active', k===i));
+  H.i = i;
+}
+(function(){
+  const hero = document.getElementById('hero'); if(!hero) return;
+  hero.addEventListener('click', e=>{
+    const d = e.target.closest('span[data-slide]'); if(d){ goSlide(Number(d.dataset.slide)); return; }
+    const b = e.target.closest('button[data-go]'); if(b) bnGo(b.dataset.go);
+  });
+  let x0 = null;
+  hero.addEventListener('touchstart', e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+  hero.addEventListener('touchend', e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx)>50) goSlide(heroSt().i + (dx<0 ? 1 : -1)); }, {passive:true});
+})();
+setInterval(()=>{ const H = heroSt(); if(H.n>1 && !document.hidden) goSlide(H.i+1); }, 6000);
+function applyPromoBanners(){
+  const p = normCfg(state.siteCfg).pbanner, set = (id,t)=>{ const e = document.getElementById(id); if(e && e.textContent!==t) e.textContent = t; };
+  set('bbKicker',p.buy.kicker); set('bbTitle',p.buy.title); set('bbText',p.buy.text); set('bbBtn',p.buy.btn);
+  const bb = document.getElementById('bbBtn'); if(bb) bb.dataset.go = p.buy.go;
+  const bx = document.querySelector('.buy-banner'); if(bx) bx.style.display = p.buy.on ? '' : 'none';
+  set('sbEyebrow',p.shop.kicker); set('sbTitle',p.shop.title); set('sbText',p.shop.text); set('sbBtn',p.shop.btn);
+  const sb = document.getElementById('sbBtn'); if(sb) sb.dataset.go = p.shop.go;
+}
+try{ renderHero(); applyPromoBanners(); }catch(e){ console.warn(e); }
+
+/* ----- Editor banner di dashboard ----- */
+const BNE = {open:{}};
+function bnGoOptions(sel){
+  const o = [['semua','🛍️ Semua produk'],['promo','🎟️ Promo & Voucher'],['fashion','👕 Fashion']];
+  Object.keys(OTHER_CATS).forEach(k=>o.push([k, OTHER_CATS[k].emoji+' '+OTHER_CATS[k].label]));
+  Object.keys(SUB_INFO).forEach(k=>o.push(['sub:'+k, (SUB_INFO[k].emoji||'')+' '+SUB_INFO[k].label+' ('+CAT_INFO[SUB_INFO[k].cat].label+')']));
+  if(sel && !o.some(x=>x[0]===sel)) o.push([sel, sel]);
+  return o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>').join('');
+}
+function bnItemHTML(b, k, n){
+  const th = BN_THEMES[b.theme] || BN_THEMES.royal, id = esc(b.id);
+  const fld = (lbl,key,val,max,cls) => '<div class="'+(cls||'')+'"><label>'+lbl+'</label><input type="text" class="foot-in" maxlength="'+max+'" value="'+esc(val)+'" onchange="bnSet(\''+id+'\',\''+key+'\',this.value)"></div>';
+  return '<details class="bn-item'+(b.on?'':' bn-off')+'" data-id="'+id+'"'+(BNE.open[b.id]?' open':'')+' ontoggle="BNE.open[this.dataset.id]=this.open">'+
+    '<summary><span class="bn-sw" style="background:'+th.bg+'">'+esc(b.emoji||'🖼️')+'</span>'+
+    '<span class="bn-t"><b>'+(k+1)+'. '+esc(b.title)+'</b><small>'+(b.on?'✅ Aktif — tampil di beranda':'⏸ Nonaktif — disembunyikan')+' · '+th.n+'</small></span>'+
+    '<label class="sw" onclick="event.stopPropagation()"><input type="checkbox" '+(b.on?'checked ':'')+'onchange="bnToggle(\''+id+'\',this.checked)"><span class="sw-track"></span></label></summary>'+
+    '<div class="bn-body"><div class="bn-grid">'+
+      fld('Kalimat kecil di atas judul','eyebrow',b.eyebrow,40)+fld('Emoji besar (hiasan)','emoji',b.emoji,4)+
+      fld('Judul besar','title',b.title,70,'full')+
+      '<div class="full"><label>Kalimat penjelas</label><textarea class="foot-in" rows="2" maxlength="180" onchange="bnSet(\''+id+'\',\'text\',this.value)">'+esc(b.text)+'</textarea></div>'+
+      fld('Tulisan tombol (kosongkan = tanpa tombol)','btn',b.btn,30)+
+      '<div><label>Tombol menuju</label><select class="foot-in" onchange="bnSet(\''+id+'\',\'go\',this.value)">'+bnGoOptions(b.go)+'</select></div>'+
+      '<div><label>Tema warna</label><select class="foot-in" onchange="bnSet(\''+id+'\',\'theme\',this.value)">'+Object.keys(BN_THEMES).map(t=>'<option value="'+t+'"'+(t===b.theme?' selected':'')+'>'+BN_THEMES[t].n+'</option>').join('')+'</select></div>'+
+      fld('Gambar latar (link https, opsional)','image',b.image,600)+
+    '</div><div class="site-actions" style="margin-top:12px">'+
+      '<button type="button" class="va-btn va-btn-edit" '+(k===0?'disabled ':'')+'onclick="bnMove(\''+id+'\',-1)">⬆ Naik</button>'+
+      '<button type="button" class="va-btn va-btn-edit" '+(k===n-1?'disabled ':'')+'onclick="bnMove(\''+id+'\',1)">⬇ Turun</button>'+
+      '<button type="button" class="va-btn va-btn-del" onclick="bnDel(\''+id+'\')">🗑 Hapus banner</button></div></div></details>';
+}
+function bnEditorHTML(){
+  const L = normCfg(state.siteCfg).banners, nOn = L.filter(b=>b.on).length;
+  return '<div class="site-card"><h4>🖼️ Banner Utama (Slider Beranda)</h4><p>Ada <b>'+L.length+'</b> banner, <b>'+nOn+'</b> aktif. Aktifkan salah satu atau beberapa — hanya banner aktif yang bergeser di beranda. Semua kalimat, tombol, emoji, dan tema warna bisa diedit; perubahan langsung tampil di toko. Klik sebuah banner untuk membuka pengaturannya.</p>'+
+    '<div class="site-actions"><button type="button" class="va-btn va-btn-edit" onclick="bnAllOn(1)">👁 Aktifkan semua</button><button type="button" class="va-btn va-btn-edit" onclick="bnAllOn(0)">🙈 Nonaktifkan semua</button><button type="button" class="va-btn va-btn-toggle" onclick="bnAdd()">➕ Tambah banner</button></div>'+
+    L.map((b,k)=>bnItemHTML(b,k,L.length)).join('')+
+    '<div class="site-actions"><button type="button" class="va-btn va-btn-del" onclick="bnReset()">↩ Kembalikan 6 banner bawaan</button></div></div>';
+}
+function bnRender(){ const el = document.getElementById('bnBox'); if(el) el.innerHTML = bnEditorHTML(); }
+function bnSaved(msg, rerender){ save('siteCfg'); try{ renderHero(); }catch(e){} if(msg) toast(msg,'success'); if(rerender) bnRender(); }
+function bnSet(id, key, v){
+  const c = state.siteCfg = normCfg(state.siteCfg), b = c.banners.find(x=>x.id===id); if(!b) return;
+  if(key==='image' && v.trim() && !/^https:\/\//i.test(v.trim())){ toast('Link gambar harus diawali https://','warning'); bnRender(); return; }
+  b[key] = v; state.siteCfg = normCfg(c);
+  const nb = state.siteCfg.banners.find(x=>x.id===id), box = document.querySelector('#bnBox details[data-id="'+id+'"]');
+  if(box && nb){   /* perbarui ringkasan tanpa membangun ulang formulir (supaya fokus ketikan tidak hilang) */
+    const th = BN_THEMES[nb.theme]; const sw = box.querySelector('.bn-sw'), tt = box.querySelector('.bn-t b'), sm = box.querySelector('.bn-t small');
+    if(sw){ sw.style.background = th.bg; sw.textContent = nb.emoji || '🖼️'; }
+    if(tt) tt.textContent = (state.siteCfg.banners.findIndex(x=>x.id===id)+1)+'. '+nb.title;
+    if(sm) sm.textContent = (nb.on?'✅ Aktif — tampil di beranda':'⏸ Nonaktif — disembunyikan')+' · '+th.n;
+  }
+  bnSaved('Banner disimpan', false);
+}
+function bnToggle(id, on){
+  const c = state.siteCfg = normCfg(state.siteCfg), b = c.banners.find(x=>x.id===id); if(!b) return;
+  b.on = on ? 1 : 0; bnSaved(on ? 'Banner diaktifkan' : 'Banner dinonaktifkan', true);
+}
+function bnAllOn(on){ const c = state.siteCfg = normCfg(state.siteCfg); c.banners.forEach(b=>{ b.on = on ? 1 : 0; }); bnSaved(on ? 'Semua banner diaktifkan' : 'Semua banner dinonaktifkan (slider disembunyikan)', true); }
+function bnMove(id, d){
+  const c = state.siteCfg = normCfg(state.siteCfg), k = c.banners.findIndex(x=>x.id===id), j = k + d;
+  if(k<0 || j<0 || j>=c.banners.length) return;
+  const t = c.banners[k]; c.banners[k] = c.banners[j]; c.banners[j] = t; bnSaved('Urutan banner diubah', true);
+}
+function bnDel(id){
+  if(!confirm('Hapus banner ini? (Kalau hanya ingin menyembunyikan, cukup nonaktifkan saja.)')) return;
+  const c = state.siteCfg = normCfg(state.siteCfg); c.banners = c.banners.filter(x=>x.id!==id); bnSaved('Banner dihapus', true);
+}
+function bnAdd(){
+  const c = state.siteCfg = normCfg(state.siteCfg);
+  if(c.banners.length>=12){ toast('Maksimal 12 banner','warning'); return; }
+  const id = 'b'+uid().slice(-8);
+  c.banners.push({id:id,on:1,eyebrow:'Promo Spesial',title:'Judul Banner Baru',text:'Tulis kalimat banner kamu di sini.',btn:'Belanja Sekarang →',go:'semua',emoji:'🎉',theme:'neon',image:''});
+  BNE.open[id] = true; bnSaved('Banner baru ditambahkan', true);
+}
+function bnReset(){
+  if(!confirm('Kembalikan 6 banner bawaan? Semua perubahan banner utama akan hilang.')) return;
+  const c = state.siteCfg = normCfg(state.siteCfg); c.banners = JSON.parse(JSON.stringify(BN_DEFAULTS)); BNE.open = {};
+  bnSaved('Banner dikembalikan ke bawaan', true);
+}
+/* ----- Editor banner promo ("Belanja Sekarang" & "Tampil Stylish") ----- */
+function pbEditorHTML(){
+  const p = normCfg(state.siteCfg).pbanner;
+  const fld = (g,lbl,key,val,max,multi) => '<div class="site-row"><div class="site-txt"><small>'+lbl+'</small>'+(multi
+    ? '<textarea class="foot-in" rows="2" maxlength="'+max+'" onchange="pbSet(\''+g+'\',\''+key+'\',this.value)">'+esc(val)+'</textarea>'
+    : '<input type="text" class="foot-in" maxlength="'+max+'" value="'+esc(val)+'" onchange="pbSet(\''+g+'\',\''+key+'\',this.value)">')+'</div></div>';
+  const go = (g,val) => '<div class="site-row"><div class="site-txt"><small>Tombol menuju</small><select class="foot-in" onchange="pbSet(\''+g+'\',\'go\',this.value)">'+bnGoOptions(val)+'</select></div></div>';
+  return '<div class="site-card"><h4>🛍️ Banner “Belanja Sekarang” (di bawah Pesta Hemat)</h4><p>Kalimat banner ini bisa diedit dan ditampilkan/disembunyikan. Kosongkan kolom lalu simpan untuk kembali ke kalimat bawaan.</p>'+
+    siteRow('🛍️','Tampilkan banner ini','Banner ungu “Belanja sekarang, tampil lebih percaya diri”','<label class="sw"><input type="checkbox" '+(p.buy.on?'checked ':'')+'onchange="pbOn(this.checked)"><span class="sw-track"></span></label>')+
+    fld('buy','Kalimat kecil (kuning)','kicker',p.buy.kicker,40)+fld('buy','Judul','title',p.buy.title,80)+fld('buy','Kalimat penjelas','text',p.buy.text,200,1)+fld('buy','Tulisan tombol','btn',p.buy.btn,30)+go('buy',p.buy.go)+
+    '</div><div class="site-card"><h4>✨ Banner “Tampil Stylish” (di bawah daftar produk)</h4><p>Tampil/sembunyi banner ini diatur lewat daftar <b>Bagian Halaman</b> di bawah (“Banner Tampil Stylish”).</p>'+
+    fld('shop','Kalimat kecil','kicker',p.shop.kicker,40)+fld('shop','Judul','title',p.shop.title,80)+fld('shop','Kalimat penjelas','text',p.shop.text,200,1)+fld('shop','Tulisan tombol','btn',p.shop.btn,30)+go('shop',p.shop.go)+
+    '<div class="site-actions"><button type="button" class="va-btn va-btn-edit" onclick="pbReset()">↩ Kembalikan kalimat kedua banner ke bawaan</button></div></div>';
+}
+function pbSet(g, k, v){
+  const c = state.siteCfg = normCfg(state.siteCfg); if(!c.pbanner[g]) return;
+  c.pbanner[g][k] = v; state.siteCfg = normCfg(c); save('siteCfg'); applyPromoBanners(); toast('Banner disimpan','success');
+  const box = document.getElementById('pbBox'); if(box && k!=='go' && !String(v).trim()) box.innerHTML = pbEditorHTML();   /* kolom kosong -> kalimat bawaan */
+}
+function pbOn(on){ const c = state.siteCfg = normCfg(state.siteCfg); c.pbanner.buy.on = on ? 1 : 0; save('siteCfg'); applyPromoBanners(); toast(on ? 'Banner ditampilkan' : 'Banner disembunyikan', on ? 'success' : 'warning'); }
+function pbReset(){
+  if(!confirm('Kembalikan kalimat kedua banner ke bawaan?')) return;
+  const c = state.siteCfg = normCfg(state.siteCfg), on = c.pbanner.buy.on; c.pbanner = pbNorm({buy:{on:on}}); save('siteCfg'); applyPromoBanners();
+  const box = document.getElementById('pbBox'); if(box) box.innerHTML = pbEditorHTML(); toast('Kalimat banner dikembalikan','success');
+}
 
 function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
 window.addEventListener('scroll', ()=>{
@@ -9629,7 +9874,10 @@ const CM_RULES = [
 "                && request.resource.data.uid == request.auth.uid",
 "                && request.resource.data.text is string",
 "                && request.resource.data.text.size() > 0",
-"                && request.resource.data.text.size() <= 500;",
+"                && request.resource.data.text.size() <= 500",
+"                && (!('media' in request.resource.data)",
+"                    || (request.resource.data.media is string",
+"                        && request.resource.data.media.size() < 700000));",
 "  allow update: if false;",
 "  allow delete: if request.auth != null && resource.data.uid == request.auth.uid;",
 "}"].join('\n');
@@ -9644,6 +9892,7 @@ function cmCopyRules(){
 }
 function cmToggle(force){
   CM.open = force===undefined ? !CM.open : !!force;
+  try{ if(!CM.open && CMR.rec) cmRecCancel(); }catch(e){}
   if(CM.open && CS.open) csToggle(false);
   const pn = document.getElementById('cmPanel'); if(pn) pn.classList.toggle('open', CM.open);
   if(CM.open){ cmTick(); cmRender(); }
@@ -9662,7 +9911,7 @@ function cmErrText(code){
   return 'Chat belum tersambung. Pastikan internet aktif, lalu coba lagi.';
 }
 function cmRetry(){ CM.err=null; CM.retryAt=0; cmTick(); cmRender(); }
-function cmVisible(){ const ra = Number(normCfg(state.siteCfg).community.resetAt)||0; return CM.msgs.filter(m=>m.t>ra); }   /* reset dilakukan admin lewat dashboard */
+function cmVisible(){ const c = normCfg(state.siteCfg).community, ra = Number(c.resetAt)||0, hid = new Set(c.hidden); return CM.msgs.filter(m=>m.t>ra && !hid.has(m.id)); }   /* reset & hapus dilakukan admin lewat dashboard */   /* reset dilakukan admin lewat dashboard */
 function cmOnData(arr, err){
   if(err){
     if(err.code==='permission-denied' && window.fbCm && window.fbCm.mode==='strict'){   /* aturan ketat belum dipasang -> pakai jalur terbuka yang sudah dipakai Chat CS */
@@ -9675,18 +9924,31 @@ function cmOnData(arr, err){
   }
   CM.err = null; CM.msgs = arr || []; cmRender();
 }
+function cmDur(n){ n = Math.max(0, Math.round(Number(n)||0)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); }
+function cmMediaOk(m){
+  if(!m || typeof m.media!=='string' || (m.kind!=='image' && m.kind!=='voice')) return false;
+  const cache = CM._ok = CM._ok || {}, key = m.id+'|'+m.media.length;
+  if(key in cache) return cache[key];
+  const u = m.media;
+  return cache[key] = u.length < 700000 && (m.kind==='image'
+    ? /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)
+    : /^data:audio\/(webm|ogg|mp4|mpeg|aac|x-m4a|wav)[;a-z0-9=.,+\-]*;base64,[A-Za-z0-9+\/=]+$/i.test(u));
+}
 function cmBub(m, uid){
   const mine = m.uid===uid;
   const who = mine ? '' : '<b class="cs-who">'+esc(m.name||'Anggota')+(Number(m.buyer)===1?'<span class="cm-badge">🛍 Pembeli</span>':'')+'</b>';
   const act = m.fail ? ' · gagal terkirim, ketuk untuk kirim ulang' : '';
   const del = (mine && !m.fail && window.fbCm && window.fbCm.mode==='strict') ? '<button type="button" class="cm-del" onclick="event.stopPropagation();cmDel(\''+esc(m.id)+'\')">hapus</button>' : '';
   const retry = m.fail ? ' onclick="cmResend(\''+esc(m.id)+'\')" title="Ketuk untuk kirim ulang"' : '';
-  return '<div class="cs-msg '+(mine?'u':'cs')+(m.fail?' fail':'')+'"'+retry+'>'+who+esc(m.text).replace(/\n/g,'<br>')+'<small>'+csTime(m.t)+act+del+'</small></div>';
+  let media = '', text = String(m.text||'');
+  if(m.kind==='image' && cmMediaOk(m)){ media = '<img class="cm-img" src="'+esc(m.media)+'" alt="Gambar" onclick="event.stopPropagation();cmZoom(\''+esc(m.id)+'\')">'; if(text==='📷 Foto') text = ''; }
+  else if(m.kind==='voice' && cmMediaOk(m)){ media = '<div class="cm-voice"><audio controls preload="metadata" src="'+esc(m.media)+'"></audio><span class="cm-dur">'+cmDur(m.dur)+'</span></div>'; if(text==='🎤 Pesan suara') text = ''; }
+  const body = media ? media+(text ? '<div class="cm-cap">'+esc(text).replace(/\n/g,'<br>')+'</div>' : '') : esc(text).replace(/\n/g,'<br>');
+  return '<div class="cs-msg '+(mine?'u':'cs')+(m.fail?' fail':'')+'"'+retry+'>'+who+body+'<small>'+csTime(m.t)+act+del+'</small></div>';
 }
 /* ---------- Pengumuman otomatis produk baru (dibuat dari data produk, jadi ikut tersinkron) ---------- */
 function cmNewProducts(){
-  const ra = Number(normCfg(state.siteCfg).community.resetAt)||0;
-  return shopProducts().filter(p=>Number(p.createdAt)>ra).sort((a,b)=>a.createdAt-b.createdAt).slice(-20)
+  return shopProducts().filter(p=>Number(p.createdAt)>0).sort((a,b)=>a.createdAt-b.createdAt).slice(-20)
     .map(p=>({t:Number(p.createdAt), product:p}));
 }
 /* Satu produk = satu kalimat tetap; produk yang ditambahkan berurutan mendapat kalimat berbeda */
@@ -9711,7 +9973,7 @@ function cmBuy(id){
 let cmProdSig = '';
 setInterval(()=>{
   if(!CM.open) return;
-  const sig = cmNewProducts().map(m=>m.product.id+m.product.price+m.product.name).join('|')+normCfg(state.siteCfg).community.promos+cmAnnouncements().map(m=>m.ann.id).join();
+  const sig = cmNewProducts().map(m=>m.product.id+m.product.price+m.product.name).join('|')+normCfg(state.siteCfg).community.promos+cmAnnouncements().map(m=>m.ann.id).join()+'|'+normCfg(state.siteCfg).community.hidden.length+'|'+(Number(normCfg(state.siteCfg).community.resetAt)||0);
   if(sig!==cmProdSig){ cmProdSig = sig; cmRender(); }
 }, 3000);
 /* ---------- Pengumuman admin (banner) ---------- */
@@ -9724,8 +9986,8 @@ const CM_THEMES = {
   black:   ['Hitam Emas',     'linear-gradient(135deg,#111014,#3a3128)', '#e9c46a']
 };
 function cmAnnouncements(){
-  const c = normCfg(state.siteCfg).community, ra = Number(c.resetAt)||0;
-  return c.ann.filter(a=>a.t>ra).map(a=>({t:a.t, ann:a}));
+  const c = normCfg(state.siteCfg).community;   /* pengumuman admin tidak ikut terhapus saat chat direset */
+  return c.ann.map(a=>({t:a.t, ann:a}));
 }
 function cmAnnBub(a){
   const th = CM_THEMES[a.theme] || CM_THEMES.navy;
@@ -9765,9 +10027,10 @@ function cmAnnDelete(id){
   c.community.ann = c.community.ann.filter(a=>a.id!==id);
   communitySaved('Pengumuman dihapus');
 }
-function cmRender(){
+function cmRender(force){
   const body = document.getElementById('cmBody'), row = document.getElementById('cmInputRow'), st = document.getElementById('cmStatus');
   if(!body) return;
+  if(!force && Array.from(body.querySelectorAll('audio')).some(a=>!a.paused && !a.ended)){ clearTimeout(CM._dt); CM._dt = setTimeout(()=>cmRender(), 1500); return; }   /* tunda render supaya suara tidak terputus */
   if(!state.user){
     if(row) row.style.display='none'; if(st) st.textContent='Khusus pengguna terdaftar';
     body.innerHTML = '<div class="cm-lock"><div style="font-size:42px">🔒</div><b>Komunitas khusus pengguna terdaftar</b><small>Masuk atau daftar akun untuk ikut ngobrol dengan pembeli lain, berbagi tips, dan tanya-tanya seputar produk.</small><div class="cm-btns"><button type="button" onclick="cmToggle(false);openAuth(\'login\')">Masuk</button><button type="button" class="alt" onclick="cmToggle(false);openAuth(\'register\')">Daftar</button></div></div>';
@@ -9803,17 +10066,101 @@ function cmRender(){
 function cmDeliver(msg){
   return window.fbCm.send(msg).catch(e=>{ console.warn('Chat komunitas kirim gagal:', e); msg.fail=true; cmRender(); toast(e && e.code==='permission-denied' ? 'Pesan ditolak server. Pastikan Firestore Rules chat komunitas sudah dipasang & emailmu terverifikasi.' : 'Pesan gagal terkirim. Cek koneksi internet.','error'); });
 }
+function cmGate(skipThrottle){
+  if(!state.user){ toast('Masuk dulu untuk ikut chat komunitas','warning'); openAuth('login'); return null; }
+  const uid = cmUid(); if(!uid){ toast('Sesi login berakhir, silakan masuk lagi','warning'); openAuth('login'); return null; }
+  if(!window.fbCm){ toast('Chat belum siap, coba lagi sebentar','warning'); return null; }
+  if(!skipThrottle && Date.now()-CM.last < 1500){ toast('Pelan-pelan ya, tunggu sebentar','warning'); return null; }
+  return uid;
+}
+function cmPost(text, extra){
+  const uid = cmGate(!!extra); if(!uid) return false;
+  CM.last = Date.now();
+  const t = Date.now(), p = cmPeriod();
+  const msg = Object.assign({id:'c'+t.toString(36)+Math.random().toString(36).slice(2,7), uid:uid, name:String(csName()||'Pembeli').slice(0,40), buyer:cmIsBuyer()?1:0, text:text, t:t, p:p}, extra||{});
+  CM.pending.push(msg); cmRender(true); cmDeliver(msg); return true;
+}
 function cmSend(){
   const i = document.getElementById('cmInput'); if(!i) return;
   const text = i.value.trim().slice(0,500); if(!text) return;
-  if(!state.user){ toast('Masuk dulu untuk ikut chat komunitas','warning'); openAuth('login'); return; }
-  const uid = cmUid(); if(!uid){ toast('Sesi login berakhir, silakan masuk lagi','warning'); openAuth('login'); return; }
-  if(!window.fbCm){ toast('Chat belum siap, coba lagi sebentar','warning'); return; }
-  if(Date.now()-CM.last < 1500){ toast('Pelan-pelan ya, tunggu sebentar','warning'); return; }
-  CM.last = Date.now();
-  const t = Date.now(), p = cmPeriod();
-  const msg = {id:'c'+t.toString(36)+Math.random().toString(36).slice(2,7), uid:uid, name:String(csName()||'Pembeli').slice(0,40), buyer:cmIsBuyer()?1:0, text:text, t:t, p:p};
-  CM.pending.push(msg); i.value=''; i.style.height=''; cmRender(); cmDeliver(msg);
+  if(cmPost(text)){ i.value = ''; i.style.height = ''; }
+}
+/* ----- Kirim gambar (dikompres otomatis & disimpan di dokumen chat) ----- */
+function cmPickImage(){ if(!cmGate(true)) return; const f = document.getElementById('cmImgFile'); if(f){ f.value = ''; f.click(); } }
+function cmCompress(file){
+  return new Promise((resolve, reject)=>{
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = ()=>{
+      try{
+        let max = 960, q = .74, out = '';
+        for(let k=0;k<7;k++){
+          const r = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight)), w = Math.max(1, Math.round(img.naturalWidth*r)), h = Math.max(1, Math.round(img.naturalHeight*r));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h); cx.drawImage(img,0,0,w,h);
+          out = cv.toDataURL('image/jpeg', q);
+          if(out.length <= 200000) break;
+          max = Math.round(max*.82); q = Math.max(.5, q-.06);
+        }
+        URL.revokeObjectURL(url);
+        if(out.length > 600000) reject(new Error('too big')); else resolve(out);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+async function cmImageChosen(ev){
+  const f = ev.target.files && ev.target.files[0]; if(!f) return;
+  if(!/^image\//i.test(f.type)){ toast('File harus berupa gambar','warning'); return; }
+  if(f.size > 15*1024*1024){ toast('Gambar terlalu besar (maks. 15 MB)','warning'); return; }
+  toast('Memproses gambar…');
+  try{
+    const data = await cmCompress(f), i = document.getElementById('cmInput'), cap = i ? i.value.trim().slice(0,500) : '';
+    if(cmPost(cap || '📷 Foto', {kind:'image', media:data}) && i){ i.value = ''; i.style.height = ''; }
+  }catch(e){ console.warn(e); toast('Gambar gagal diproses. Coba gambar lain.','error'); }
+}
+function cmZoom(id){
+  const m = CM.msgs.concat(CM.pending).find(x=>x.id===id); if(!m || !cmMediaOk(m)) return;
+  const d = document.createElement('div'); d.className = 'cm-zoom'; d.innerHTML = '<img alt="Gambar" src="'+esc(m.media)+'">'; d.onclick = ()=>d.remove(); document.body.appendChild(d);
+}
+/* ----- Kirim pesan suara (rekam via mikrofon, maks. 30 detik) ----- */
+const CMR = {rec:null, stream:null, chunks:[], t0:0, tm:null, cancel:false, mime:''};
+function cmRecUi(on){ const r = document.getElementById('cmInputRow'); if(r) r.classList.toggle('rec', !!on); }
+async function cmRecStart(){
+  if(CMR.rec) return;
+  if(!cmGate(true)) return;
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)){ toast('Browser kamu belum mendukung rekam suara','warning'); return; }
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ toast('Izin mikrofon ditolak. Izinkan mikrofon di pengaturan browser untuk kirim pesan suara.','warning'); return; }
+  const types = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+  const mime = types.find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } }) || '';
+  let rec;
+  try{ rec = new MediaRecorder(stream, mime ? {mimeType:mime, audioBitsPerSecond:24000} : {audioBitsPerSecond:24000}); }
+  catch(e){ try{ rec = new MediaRecorder(stream); }catch(e2){ stream.getTracks().forEach(t=>t.stop()); toast('Rekam suara tidak bisa dimulai di perangkat ini','error'); return; } }
+  CMR.rec = rec; CMR.stream = stream; CMR.chunks = []; CMR.cancel = false; CMR.mime = rec.mimeType || mime || 'audio/webm'; CMR.t0 = Date.now();
+  rec.ondataavailable = e=>{ if(e.data && e.data.size) CMR.chunks.push(e.data); };
+  rec.onstop = cmRecDone;
+  rec.start(250); cmRecUi(true); cmRecTick(); CMR.tm = setInterval(cmRecTick, 250);
+}
+function cmRecTick(){ const sec = (Date.now()-CMR.t0)/1000, e = document.getElementById('cmRecT'); if(e) e.textContent = cmDur(sec); if(sec>=30) cmRecStop(); }
+function cmRecStop(){ if(CMR.rec && CMR.rec.state!=='inactive'){ try{ CMR.rec.stop(); }catch(e){} } }
+function cmRecCancel(){ CMR.cancel = true; cmRecStop(); }
+function cmRecDone(){
+  clearInterval(CMR.tm); CMR.tm = null;
+  try{ CMR.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+  const dur = Math.round((Date.now()-CMR.t0)/1000), chunks = CMR.chunks, mime = CMR.mime, cancel = CMR.cancel;
+  CMR.rec = null; CMR.stream = null; CMR.chunks = []; cmRecUi(false);
+  if(cancel) return;
+  if(dur < 1 || !chunks.length){ toast('Rekaman terlalu singkat','warning'); return; }
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    const data = String(fr.result||'');
+    if(data.length > 650000){ toast('Rekaman terlalu besar. Coba rekam lebih singkat.','warning'); return; }
+    cmPost('🎤 Pesan suara', {kind:'voice', media:data, dur:dur});
+  };
+  fr.onerror = ()=>toast('Rekaman gagal diproses','error');
+  fr.readAsDataURL(new Blob(chunks, {type:(mime.split(';')[0]) || 'audio/webm'}));
 }
 function cmResend(id){ const m = CM.pending.find(x=>x.id===id); if(!m || !window.fbCm) return; m.fail=false; m.p=cmPeriod(); cmRender(); cmDeliver(m); }
 function cmDel(id){
@@ -9830,11 +10177,72 @@ function cmTick(){
   const sig = (state.user ? state.user.email : '')+'|'+(uid||'')+'|'+(Number(normCfg(state.siteCfg).community.resetAt)||0);
   if(sig!==CM.sig){ CM.sig = sig; CM.authChecked = !!uid; if(CM.open) cmRender(); }
 }
+/* ----- Moderasi chat komunitas oleh admin (hapus beberapa / hapus semua, kecuali pengumuman admin) ----- */
+const CMA = {open:false, msgs:[], unsub:null, sel:new Set(), err:null};
+function cmaWatch(){
+  if(!window.fbCm || CMA.unsub) return;
+  CMA.unsub = window.fbCm.watch((arr, err)=>{
+    if(err){
+      if(err.code==='permission-denied' && window.fbCm.mode==='strict'){ window.fbCm.mode = 'open'; cmaUnwatch(); cmaWatch(); return; }
+      CMA.err = err.code || 'error'; cmaUnwatch(); cmaRender(true); return;
+    }
+    CMA.err = null; CMA.msgs = arr || []; cmaRender();
+  });
+}
+function cmaUnwatch(){ if(CMA.unsub){ try{ CMA.unsub(); }catch(e){} CMA.unsub = null; } }
+function cmaToggle(){ CMA.open = !CMA.open; CMA.sel = new Set(); if(CMA.open){ CMA.err = null; cmaWatch(); } else cmaUnwatch(); cmaRender(true); }
+function cmaVisible(){ const c = normCfg(state.siteCfg).community, ra = Number(c.resetAt)||0, hid = new Set(c.hidden); return CMA.msgs.filter(m=>m.t>ra && !hid.has(m.id)).sort((a,b)=>b.t-a.t); }
+function cmaHTML(){
+  if(!CMA.open) return '<div class="site-actions"><button type="button" class="va-btn va-btn-edit" onclick="cmaToggle()">🛠 Kelola pesan anggota (hapus beberapa / semua)…</button></div>';
+  const list = cmaVisible().slice(0,150), nSel = list.filter(m=>CMA.sel.has(m.id)).length, all = list.length>0 && nSel===list.length;
+  const rows = list.map(m=>{
+    let prev;
+    if(m.kind==='image' && cmMediaOk(m)) prev = '<img class="cma-thumb" src="'+esc(m.media)+'" alt="">'+((m.text && m.text!=='📷 Foto') ? '<div>'+esc(String(m.text).slice(0,160))+'</div>' : '');
+    else if(m.kind==='voice' && cmMediaOk(m)) prev = '<div>🎤 Pesan suara · '+cmDur(m.dur)+'</div><audio controls preload="none" src="'+esc(m.media)+'" style="height:32px;max-width:100%"></audio>';
+    else prev = esc(String(m.text||'').slice(0,300)).replace(/\n/g,'<br>');
+    return '<div class="cma-row"><input type="checkbox" '+(CMA.sel.has(m.id)?'checked ':'')+'onchange="cmaPick(\''+esc(m.id)+'\',this.checked)"><div class="cma-b"><b>'+esc(m.name||'Anggota')+'</b>'+(Number(m.buyer)===1?'<span class="cm-badge">🛍 Pembeli</span>':'')+'<small>'+new Date(m.t).toLocaleString('id-ID')+'</small>'+prev+'</div><button type="button" class="va-btn va-btn-del" onclick="cmaDelete([\''+esc(m.id)+'\'])">Hapus</button></div>';
+  }).join('');
+  return '<div style="margin:8px 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">'+
+    '<b>🛠 Pesan anggota komunitas</b><small style="display:block;color:var(--text-light);margin:2px 0 8px">Centang pesan yang ingin dihapus. Pengumuman &amp; chat admin yang kamu buat lewat dashboard <b>tidak ikut terhapus</b>.</small>'+
+    (CMA.err ? '<div style="color:var(--danger);font-size:12px;margin:6px 0">⚠️ Gagal memuat pesan ('+esc(CMA.err)+'). Cek koneksi internet / Firestore Rules.</div>' : '')+
+    '<div class="site-actions" style="align-items:center"><label style="font-size:12.5px;display:flex;gap:6px;align-items:center"><input type="checkbox" '+(all?'checked ':'')+(list.length?'':'disabled ')+'onchange="cmaPickAll(this.checked)"> Pilih semua ('+list.length+')</label>'+
+    '<button type="button" class="va-btn va-btn-del" '+(nSel?'':'disabled ')+'onclick="cmaDeleteSel()">🗑 Hapus terpilih ('+nSel+')</button>'+
+    '<button type="button" class="va-btn va-btn-del" onclick="cmaDeleteAll()">🧹 Hapus semua chat anggota</button>'+
+    '<button type="button" class="va-btn va-btn-edit" onclick="cmaToggle()">Tutup</button></div>'+
+    '<div class="cma-list">'+(rows || '<div style="padding:14px;color:var(--text-light);font-size:13px">Belum ada pesan anggota.</div>')+'</div></div>';
+}
+function cmaRender(force){
+  const box = document.getElementById('cmaBox'); if(!box) return;
+  if(!force && Array.from(box.querySelectorAll('audio')).some(a=>!a.paused && !a.ended)) return;   /* jangan putus audio yang sedang diputar admin */
+  box.innerHTML = cmaHTML();
+}
+function cmaPick(id, on){ if(on) CMA.sel.add(id); else CMA.sel.delete(id); cmaRender(true); }
+function cmaPickAll(on){ CMA.sel = new Set(on ? cmaVisible().slice(0,150).map(m=>m.id) : []); cmaRender(true); }
+function cmaDeleteSel(){ cmaDelete(Array.from(CMA.sel)); }
+function cmaDelete(ids){
+  if(!ids.length) return;
+  if(!confirm(ids.length===1 ? 'Hapus pesan ini dari komunitas?' : 'Hapus '+ids.length+' pesan terpilih dari komunitas?')) return;
+  const c = state.siteCfg = normCfg(state.siteCfg), set = new Set(c.community.hidden);
+  ids.forEach(i=>set.add(i)); c.community.hidden = Array.from(set).slice(-600);
+  CMA.sel = new Set(); save('siteCfg');
+  try{ cmApplyCfg(); if(CM.open) cmRender(true); }catch(e){}
+  if(window.fbCm && window.fbCm.removeMany) window.fbCm.removeMany(ids).catch(()=>{});   /* hapus permanen bila Rules mengizinkan; kalau tidak, pesan tetap disembunyikan */
+  toast(ids.length+' pesan dihapus','success'); cmaRender(true);
+}
+function cmaDeleteAll(){
+  if(!confirm('Hapus SEMUA chat anggota komunitas? Pengumuman & chat admin yang kamu buat lewat dashboard tetap ada.')) return;
+  cmDoReset(); communitySaved('Semua chat anggota dihapus (pengumuman admin tetap ada)');
+}
 /* ----- Reset chat dari dashboard (komunitas & Chat CS) ----- */
+function cmDoReset(){
+  const c = state.siteCfg = normCfg(state.siteCfg);
+  c.community.resetAt = Date.now(); c.community.hidden = [];
+  const ids = (CMA.msgs.length ? CMA.msgs : CM.msgs).map(m=>m.id);
+  if(ids.length && window.fbCm && window.fbCm.removeMany) window.fbCm.removeMany(ids).catch(()=>{});
+}
 function cmResetNow(){
-  if(!confirm('Reset semua chat komunitas sekarang? Riwayat tidak akan tampil lagi untuk semua anggota.')) return;
-  const c = state.siteCfg = normCfg(state.siteCfg); c.community.resetAt = Date.now();
-  communitySaved('Chat komunitas direset');
+  if(!confirm('Hapus SEMUA chat anggota komunitas sekarang? Pengumuman & chat admin yang kamu buat lewat dashboard tetap ada.')) return;
+  cmDoReset(); communitySaved('Semua chat anggota dihapus (pengumuman admin tetap ada)');
 }
 function setCsAuto(on){ const c = state.siteCfg = normCfg(state.siteCfg); c.csAuto = on?1:0; save('siteCfg'); toast(on?'Balasan otomatis Chat CS aktif':'Balasan otomatis Chat CS dimatikan','success'); }
 function csVisibleThreads(){ const cut = csCutoff(); return CS.admin.threads.filter(t=>!(t.clearedAt && (t.lastAt||0) <= t.clearedAt) && (t.lastAt||0) > cut); }
@@ -9848,7 +10256,7 @@ function acToolsRender(){
   if(A.rsOpen){
     const nCs = ts.filter(t=>A.rs.has(t.cid)).length, all = ts.length>0 && nCs===ts.length, total = nCs + (A.rs.has('community')?1:0);
     box = '<div class="ac-rbox"><b>Pilih chat yang ingin direset</b><small>Riwayat yang direset tidak tampil lagi untuk pembeli maupun di dashboard. Chat baru setelah reset tetap berjalan normal.</small>'+
-      '<label class="ac-rrow"><input type="checkbox" '+(A.rs.has('community')?'checked ':'')+'onchange="acResetPick(\'community\',this.checked)"><span>👥 <b>Chat Komunitas</b> (semua pesan)</span></label>'+
+      '<label class="ac-rrow"><input type="checkbox" '+(A.rs.has('community')?'checked ':'')+'onchange="acResetPick(\'community\',this.checked)"><span>👥 <b>Chat Komunitas</b> (semua pesan anggota; pengumuman admin tetap)</span></label>'+
       '<label class="ac-rrow"><input type="checkbox" '+(all?'checked ':'')+(ts.length?'':'disabled ')+'onchange="acResetAll(this.checked)"><span>💬 <b>Semua Chat CS</b> ('+ts.length+' percakapan)</span></label>'+
       '<div class="ac-rlist">'+(ts.length ? ts.map(t=>'<label class="ac-rrow"><input type="checkbox" '+(A.rs.has(t.cid)?'checked ':'')+'onchange="acResetPick(\''+esc(t.cid)+'\',this.checked)"><span><b>'+esc(t.name||t.email||'Pembeli')+'</b><small>'+esc(t.last||'')+'</small></span></label>').join('') : '<div class="ac-empty" style="padding:14px">Belum ada percakapan CS.</div>')+'</div>'+
       '<div class="ac-ractions"><button type="button" class="va-btn va-btn-del" '+(total?'':'disabled ')+'onclick="acResetRun()">🗑 Reset yang dipilih ('+total+')</button><button type="button" class="va-btn va-btn-edit" onclick="acResetToggle()">Batal</button></div></div>';
@@ -9862,7 +10270,7 @@ async function acResetRun(){
   const A = CS.admin, sel = A.rs ? Array.from(A.rs) : []; if(!sel.length) return;
   if(!confirm('Reset '+sel.length+' chat yang dipilih? Riwayatnya tidak akan tampil lagi.')) return;
   let ok = 0, bad = 0;
-  if(A.rs.has('community')){ const c = state.siteCfg = normCfg(state.siteCfg); c.community.resetAt = Date.now(); save('siteCfg'); try{ cmApplyCfg(); if(CM.open) cmRender(); }catch(e){} ok++; }
+  if(A.rs.has('community')){ cmDoReset(); save('siteCfg'); try{ cmApplyCfg(); if(CM.open) cmRender(true); }catch(e){} ok++; }
   if(window.fbCs){
     for(const cid of sel.filter(x=>x!=='community')){
       const th = A.threads.find(x=>x.cid===cid);
@@ -10100,12 +10508,13 @@ window.fbCm = {
   mode:'strict',   /* 'strict' = koleksi cmsgs (butuh Rules), 'open' = chats/community/msgs (memakai Rules Chat CS yang sudah ada) */
   col(){ return this.mode==='strict' ? collection(db,'cmsgs') : collection(db,'chats','community','msgs'); },
   ref(id){ return this.mode==='strict' ? doc(db,'cmsgs',id) : doc(db,'chats','community','msgs',id); },
-  watch(cb){ return onSnapshot(query(this.col(), orderBy('t','desc'), limit(300)), s=>cb(s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t)), e=>cb(null,e)); },
+  watch(cb){ return onSnapshot(query(this.col(), orderBy('t','desc'), limit(120)), s=>cb(s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t)), e=>cb(null,e)); },
   async send(msg){
     try{ return await setDoc(this.ref(msg.id), msg); }
     catch(e){ if(e && e.code==='permission-denied' && this.mode==='strict'){ this.mode='open'; return await setDoc(this.ref(msg.id), msg); } throw e; }
   },
-  remove(id){ return deleteDoc(this.ref(id)); }
+  remove(id){ return deleteDoc(this.ref(id)); },
+  removeMany(ids){ return Promise.allSettled(ids.map(id=>deleteDoc(this.ref(id)))); }
 };
 try{ isSupported().then(ok=>{ if(ok) getAnalytics(app); }).catch(()=>{}); }catch(e){}
 

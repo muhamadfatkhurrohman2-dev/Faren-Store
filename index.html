@@ -10236,10 +10236,7 @@ function cmOnData(arr, err){
   }
   CM.err = null; CM.msgs = cmOverlay(arr); cmRender();
 }
-function cmMemberCount(vis, me){
-  const s = new Set(vis.map(m=>m.uid).filter(Boolean)); if(me) s.add(me);
-  return Math.max(Number(PROF.count)||0, (state.users||[]).length, s.size, 1);   /* semua yang sudah daftar = anggota komunitas */
-}
+function cmMemberCount(vis, me){ return Math.max(PROF.ready ? PROF.live.length : (state.users||[]).length, 1); }   /* anggota komunitas = semua yang sudah daftar */
 function cmDur(n){ n = Math.max(0, Math.round(Number(n)||0)); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); }
 function cmMediaOk(m){
   if(!m || typeof m.media!=='string' || (m.kind!=='image' && m.kind!=='voice')) return false;
@@ -10661,34 +10658,38 @@ function cmEdit(id){
   cmOp('edit', id, {newText:nt}).then(()=>toast('Pesan diubah','success')).catch(()=>toast('Pesan gagal diubah. Cek koneksi internet.','error'));
 }
 const PROF = {unsub:null, retry:0, sent:'', cUnsub:null, cRetry:0, count:0};
+function profApply(docs){
+  PROF.docs = docs;
+  const seen = new Set(), live = [];
+  docs.forEach(p=>{ const em = String(p.uemail||'').toLowerCase(); if(!em) return; seen.add(em); if(Number(p.deleted)!==1) live.push(p); });
+  /* cadangkan akun di perangkat ini yang belum pernah tercatat di Firebase (akun yang dihapus admin tidak ikut) */
+  (state.users||[]).forEach(u=>{ const em = String(u.email||'').toLowerCase(); if(em && !seen.has(em)){ seen.add(em); live.push({uemail:em, name:u.name, created:u.created}); try{ window.fbProf.save(u).catch(()=>{}); }catch(e){} } });
+  PROF.live = live; PROF.count = live.length; PROF.ready = true;
+  if(state.adminLogged){   /* dashboard pengguna = persis daftar di Firebase */
+    const old = state.users || [];
+    state.users = live.map(p=>{ const em = String(p.uemail).toLowerCase(), l = old.find(x=>String(x.email).toLowerCase()===em) || {};
+      return Object.assign({}, l, {id:l.id||uid(), email:em, name:l.name||p.name||em.split('@')[0], phone:l.phone||'', address:l.address||'', created:l.created||p.created||new Date().toISOString()}); });
+    store.set('users', state.users);
+    try{ renderAdminUsers(); renderAdminStats(); }catch(e){}
+  }
+  try{ if(CM.open) cmRender(); }catch(e){}
+}
 function profTick(){
   if(!window.fbProf) return;
   if(state.user && PROF.sent!==state.user.email){
     PROF.sent = state.user.email;
-    const u = state.users.find(x=>x.email===state.user.email) || {email:state.user.email, name:state.user.name||'', phone:state.user.phone||'', address:state.user.address||'', created:new Date().toISOString()};
+    const u = state.users.find(x=>x.email===state.user.email) || {email:state.user.email, name:state.user.name||'', created:new Date().toISOString()};
     window.fbProf.save(u).catch(()=>{});
   }
-  if(state.user && !PROF.cUnsub && Date.now()>=PROF.cRetry){
-    PROF.cUnsub = window.fbProf.watch((arr, err)=>{
-      if(err){ if(PROF.cUnsub){ try{PROF.cUnsub();}catch(e){} PROF.cUnsub=null; } PROF.cRetry = Date.now()+20000; return; }
-      PROF.count = arr.filter(p=>Number(p.deleted)!==1).length;
-      try{ if(CM.open) cmRender(); }catch(e){}
-    });
-  } else if(!state.user && PROF.cUnsub){ try{PROF.cUnsub();}catch(e){} PROF.cUnsub = null; }
-  if(state.adminLogged && !PROF.unsub && Date.now()>=PROF.retry){
+  const need = !!(state.user || state.adminLogged);
+  if(need && !PROF.unsub && Date.now()>=PROF.retry){
     PROF.unsub = window.fbProf.watch((arr, err)=>{
-      if(err){ if(PROF.unsub){ try{PROF.unsub();}catch(e){} PROF.unsub=null; } PROF.retry = Date.now()+15000; return; }
-      let ch = false;
-      arr.forEach(p=>{
-        const em = String(p.uemail||'').toLowerCase(); if(!em) return;
-        const i = state.users.findIndex(x=>String(x.email).toLowerCase()===em);
-        if(Number(p.deleted)===1){ if(i>=0){ state.users.splice(i,1); ch = true; } return; }
-        if(i<0){ state.users.push({id:uid(), name:p.name||em.split('@')[0], email:em, phone:p.phone||'', address:p.address||'', created:p.created||new Date().toISOString()}); ch = true; }
-        else { const u = state.users[i]; ['name','phone','address'].forEach(k=>{ if(p[k] && !u[k]){ u[k] = p[k]; ch = true; } }); }
-      });
-      if(ch){ store.set('users', state.users); try{ renderAdminUsers(); renderAdminStats(); }catch(e){} }
+      if(err){ if(PROF.unsub){ try{PROF.unsub();}catch(e){} PROF.unsub = null; } PROF.retry = Date.now()+15000; return; }
+      profApply(arr);
     });
-  } else if(!state.adminLogged && PROF.unsub){ try{PROF.unsub();}catch(e){} PROF.unsub = null; }
+  } else if(!need && PROF.unsub){ try{PROF.unsub();}catch(e){} PROF.unsub = null; PROF.ready = false; PROF.adminDone = false; }
+  if(state.adminLogged && PROF.ready && !PROF.adminDone){ PROF.adminDone = true; profApply(PROF.docs||[]); }
+  if(!state.adminLogged) PROF.adminDone = false;
 }
 function cmTick(){
   try{ profTick(); }catch(e){}
@@ -11049,7 +11050,7 @@ window.fbCs = {
 /* ===== Chat Komunitas: koleksi "cmsgs", tiap pesan membawa nomor siklus 3 hari (p). Hanya siklus berjalan yang dibaca. ===== */
 window.fbProf = {
   key(email){ return 'prof_'+String(email).toLowerCase().replace(/[^a-z0-9]/g,'_').slice(0,80); },
-  save(u){ return setDoc(doc(db,'chats',this.key(u.email)), {profile:1, deleted:0, uemail:String(u.email).toLowerCase(), name:u.name||'', phone:u.phone||'', address:u.address||'', created:u.created||new Date().toISOString(), lastAt:4102444800000}, {merge:true}); },
+  save(u){ return setDoc(doc(db,'chats',this.key(u.email)), {profile:1, deleted:0, uemail:String(u.email).toLowerCase(), name:u.name||'', phone:'', address:'', created:u.created||new Date().toISOString(), lastAt:4102444800000}, {merge:true}); },
   remove(email){ return setDoc(doc(db,'chats',this.key(email)), {profile:1, deleted:1, uemail:String(email).toLowerCase(), lastAt:4102444800000}, {merge:true}); },
   watch(cb){ return onSnapshot(query(collection(db,'chats'), where('profile','==',1)), s=>cb(s.docs.map(d=>d.data())), e=>cb(null,e)); }
 };
